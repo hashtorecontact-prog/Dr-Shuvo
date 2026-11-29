@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CalendarCheck, Menu, Phone, X } from 'lucide-react';
+import { Bone, CalendarCheck, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -41,28 +41,19 @@ export function Navbar() {
           : 'bg-white border-b border-[#0B2D5C]/8'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-[1200px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Doctor Brand Wordmark */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-[#0B2D5C] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769D2] rounded-md"
+          className="flex min-w-0 items-center gap-2 sm:gap-2.5 text-[#0B2D5C] sm:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769D2] rounded-md"
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B2D5C] text-white shrink-0"
+            className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0B2D5C] text-white shrink-0"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-4 w-4"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            >
-              <path d="M12 5v14M5 12h14" />
-            </svg>
+            <Bone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.1} aria-hidden="true" />
           </span>
-          <span className="text-sm sm:text-base font-bold tracking-tight whitespace-nowrap">
+          <span className="truncate text-[13px] sm:text-base font-bold tracking-tight">
             {t(siteConfig.doctor.shortBrand)}
           </span>
         </Link>
@@ -91,7 +82,7 @@ export function Navbar() {
         </nav>
 
         {/* Zone 3: Language Switcher + Primary Appointment CTA + Mobile Trigger */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <div
             role="group"
             aria-label="Language switcher"
@@ -99,25 +90,29 @@ export function Navbar() {
           >
             <button
               type="button"
-              onClick={() => setLang('bn')}
-              className={`min-h-[34px] px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                lang === 'bn'
-                  ? 'bg-[#0B2D5C] text-white'
-                  : 'text-[#172B4D]/75 hover:text-[#0B2D5C]'
-              }`}
-            >
-              বাংলা
-            </button>
-            <button
-              type="button"
               onClick={() => setLang('en')}
-              className={`min-h-[34px] px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              aria-label="English"
+              aria-pressed={lang === 'en'}
+              className={`font-num min-h-[28px] sm:min-h-[34px] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 lang === 'en'
                   ? 'bg-[#0B2D5C] text-white'
                   : 'text-[#172B4D]/75 hover:text-[#0B2D5C]'
               }`}
             >
-              English
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('bn')}
+              aria-label="Bangla"
+              aria-pressed={lang === 'bn'}
+              className={`font-num min-h-[28px] sm:min-h-[34px] px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'bn'
+                  ? 'bg-[#0B2D5C] text-white'
+                  : 'text-[#172B4D]/75 hover:text-[#0B2D5C]'
+              }`}
+            >
+              BN
             </button>
           </div>
 
@@ -136,9 +131,13 @@ export function Navbar() {
             aria-label={
               mobileOpen ? t(translations.nav.menuClose) : t(translations.nav.menuOpen)
             }
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#0B2D5C]/12 text-[#0B2D5C] transition-colors hover:bg-[#F6F8FB] cursor-pointer"
+            className="inline-flex lg:hidden h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#0B2D5C]/12 text-[#0B2D5C] transition-colors hover:bg-[#F6F8FB] cursor-pointer shrink-0"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4 sm:h-5 sm:w-5" />
+            ) : (
+              <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
+            )}
           </button>
         </div>
       </div>

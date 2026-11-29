@@ -11,7 +11,7 @@ interface LanguageContextValue {
   tList: (list: BilingualList) => readonly string[];
 }
 
-const STORAGE_KEY = 'ashik_ortho_lang';
+const STORAGE_KEY = 'ashik_ortho_lang_pref';
 const DIGIT_SEGMENT_REGEX = /([0-9০-৯]+(?:[.,:/–-][0-9০-৯]+)*)/g;
 const DIGIT_TEST_REGEX = /^[0-9০-৯]/;
 
@@ -43,24 +43,30 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         return saved;
       }
     }
-    return 'bn';
+    return 'en';
   });
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
     }
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    }
   }, [lang]);
 
   const setLang = (next: Language) => {
     setLangState(next);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    }
   };
 
   const toggleLang = () => {
-    setLangState((prev) => (prev === 'bn' ? 'en' : 'bn'));
+    setLangState((prev) => {
+      const next: Language = prev === 'bn' ? 'en' : 'bn';
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      }
+      return next;
+    });
   };
 
   const t = (text: BilingualText) => text[lang];

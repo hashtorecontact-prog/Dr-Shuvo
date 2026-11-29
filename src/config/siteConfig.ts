@@ -19,8 +19,20 @@ export interface SiteConfig {
     qualifications: Array<{
       degree: BilingualText;
       institution: BilingualText;
+      year?: BilingualText;
       isPlaceholder?: boolean;
     }>;
+    professionalTraining: Array<{
+      id: string;
+      title: BilingualText;
+      detail: BilingualText;
+      year?: BilingualText;
+      category: BilingualText;
+    }>;
+    fellowshipHeroHighlight: {
+      title: BilingualText;
+      mentor: BilingualText;
+    };
     experiencePlaceholder: BilingualText;
     affiliationsPlaceholder: BilingualText;
   };
@@ -59,26 +71,127 @@ export const siteConfig: SiteConfig = {
       bn: 'অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ম্যানেজমেন্ট বিশেষজ্ঞ',
       en: 'Orthopedic, Sports Injury & Pain Management Specialist',
     },
+    fellowshipHeroHighlight: {
+      title: {
+        bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ',
+        en: 'Fellowship in Arthroscopy Surgery',
+      },
+      mentor: {
+        bn: 'অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে',
+        en: 'Under the guidance of Professor Dr. Amit Joshi',
+      },
+    },
+    professionalTraining: [
+      {
+        id: 'arthroscopy-fellowship',
+        title: {
+          bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ',
+          en: 'Fellowship in Arthroscopy Surgery',
+        },
+        detail: {
+          bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে।',
+          en: 'Under the guidance of Professor Dr. Amit Joshi, Renowned Arthroscopy Surgeon.',
+        },
+        category: {
+          bn: 'ফেলোশিপ',
+          en: 'Fellowship',
+        },
+      },
+      {
+        id: 'nitor-arthroscopy-training',
+        title: {
+          bn: '৬ মাসব্যাপী হাতে-কলমে আর্থ্রোস্কোপিক প্রশিক্ষণ',
+          en: '6 Months Hands-on Arthroscopic Training',
+        },
+        detail: {
+          bn: 'এনআইটিওআর, ২০২৫।',
+          en: 'NITOR, 2025.',
+        },
+        year: {
+          bn: '২০২৫',
+          en: '2025',
+        },
+        category: {
+          bn: 'হাতে-কলমে প্রশিক্ষণ',
+          en: 'Hands-on Training',
+        },
+      },
+      {
+        id: 'msk-usg-fellowship',
+        title: {
+          bn: 'পেইন মেডিসিনে মাস্কুলোস্কেলেটাল আল্ট্রাসাউন্ড (USG) ফেলোশিপ',
+          en: 'Fellowship in Musculoskeletal USG in Pain Medicine',
+        },
+        detail: {
+          bn: 'ভারত, ২০২৪।',
+          en: 'India, 2024.',
+        },
+        year: {
+          bn: '২০২৪',
+          en: '2024',
+        },
+        category: {
+          bn: 'ফেলোশিপ',
+          en: 'Fellowship',
+        },
+      },
+      {
+        id: 'ao-trauma-basic',
+        title: {
+          bn: 'এও ট্রমা বেসিক কোর্স (AO Trauma Basic Course)',
+          en: 'AO Trauma Basic Course',
+        },
+        detail: {
+          bn: 'সিঙ্গাপুর, ২০২৪।',
+          en: 'Singapore, 2024.',
+        },
+        year: {
+          bn: '২০২৪',
+          en: '2024',
+        },
+        category: {
+          bn: 'আন্তর্জাতিক প্রশিক্ষণ',
+          en: 'International Course',
+        },
+      },
+    ],
     qualifications: [
       {
         degree: {
-          bn: 'যাচাইকৃত মেডিকেল ডিগ্রি ও সনদ (ডাক্তার কর্তৃক প্রদত্ত হলে এখানে যুক্ত হবে)',
-          en: 'Verified Medical Degrees & Credentials (To be updated with doctor-supplied records)',
+          bn: 'এমএস (অর্থোপেডিক সার্জারি)',
+          en: 'MS in Orthopedic Surgery',
         },
         institution: {
-          bn: 'অনুমোদিত প্রতিষ্ঠান ও নিবন্ধন তথ্য এখানে সংযুক্ত করা যাবে',
-          en: 'Verified institution and medical council registration details editable here',
+          bn: 'বিএসএমএমইউ, ঢাকা, ২০২২।',
+          en: 'BSMMU, Dhaka, 2022.',
         },
-        isPlaceholder: true,
+        year: {
+          bn: '২০২২',
+          en: '2022',
+        },
+      },
+      {
+        degree: {
+          bn: 'এমবিবিএস',
+          en: 'MBBS',
+        },
+        institution: {
+          bn: 'ঢাকা ন্যাশনাল মেডিকেল কলেজ, ২০১০।',
+          en: 'Dhaka National Medical College, 2010.',
+        },
+        year: {
+          bn: '২০১০',
+          en: '2010',
+        },
       },
     ],
     experiencePlaceholder: {
-      bn: 'ক্লিনিক্যাল অভিজ্ঞতা ও পূর্ববর্তী কর্মস্থলের যাচাইকৃত বিবরণ ডাক্তারের অনুমোদনের পর এখানে যুক্ত করা হবে।',
-      en: 'Verified clinical experience and prior hospital positions will be updated here upon confirmation by the doctor.',
+      bn: 'আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিক (ওয়ারী, ঢাকা)-এ নিয়মিত ক্লিনিক্যাল পরামর্শ প্রদান করছেন।',
+      en: 'Providing regular clinical consultations at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka.',
     },
     affiliationsPlaceholder: {
-      bn: 'বর্তমান ও পূর্ববর্তী হাসপাতাল সংযুক্তি এবং পেশাগত সদস্যপদের তথ্য এখানে হালনাগাদযোগ্য।',
-      en: 'Current or prior hospital affiliations and professional society memberships can be updated here once supplied.',
+      bn: 'অতিরিক্ত হাসপাতাল সংযুক্তি ও পেশাগত সদস্যপদের তথ্য যাচাই সাপেক্ষে এখানে হালনাগাদযোগ্য।',
+      en: 'Additional hospital affiliations and society memberships are updated here only upon verification.',
     },
   },
   chamber: {

@@ -29,6 +29,9 @@ export function Footer() {
             <p className="mt-1.5 text-sm text-[#EAF4FF]/90">
               {t(siteConfig.doctor.specialization)}
             </p>
+            <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#EAF4FF]/80">
+              {t(translations.footer.fellowshipNote)}
+            </p>
             <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-md">
               {t(translations.footer.medicalDisclaimer)}
             </p>

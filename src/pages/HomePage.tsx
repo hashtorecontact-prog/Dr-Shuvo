@@ -136,6 +136,14 @@ export function HomePage() {
                 <p className="mt-0.5 text-sm text-[#EAF4FF]/80">
                   {t(siteConfig.doctor.specialization)}
                 </p>
+                <div className="mt-3 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5">
+                  <p className="text-sm font-semibold text-white">
+                    {t(siteConfig.doctor.fellowshipHeroHighlight.title)}
+                  </p>
+                  <p className="mt-0.5 text-xs sm:text-sm text-[#EAF4FF]/85">
+                    {t(siteConfig.doctor.fellowshipHeroHighlight.mentor)}
+                  </p>
+                </div>
               </div>
 
               {/* Action Buttons (Even full-width stack on mobile, crisp aligned row on sm+) */}
@@ -189,7 +197,10 @@ export function HomePage() {
                   {t(translations.home.addressLabel)}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#0B2D5C]">
-                  {tn(siteConfig.chamber.addressLine1)}
+                  {tn({
+                    bn: '১৯/১, র্যাংকিন স্ট্রিট, ওয়ারী, ঢাকা-১২০৩',
+                    en: '19/1, Rankin Street, Wari, Dhaka-1203',
+                  })}
                 </p>
                 <p className="text-xs text-[#172B4D]/70">
                   {t(siteConfig.chamber.addressLandmark)}
@@ -300,6 +311,66 @@ export function HomePage() {
                 </Link>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Specialized Training & Fellowships Highlight */}
+      <section className="py-14 sm:py-16 bg-[#EAF4FF]/45 border-y border-[#0B2D5C]/8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+                {t(translations.home.trainingSectionKicker)}
+              </p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
+                {t(translations.home.trainingSectionHeading)}
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-[#172B4D]/80 leading-relaxed">
+                {t(translations.home.trainingSectionSub)}
+              </p>
+            </div>
+
+            <Link
+              to="/about"
+              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl bg-white border border-[#0B2D5C]/15 px-4 py-2.5 text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#EAF4FF] whitespace-nowrap shrink-0"
+            >
+              <span>{t(translations.home.trainingAboutLink)}</span>
+              <ArrowRight className="h-4 w-4 text-[#1769D2]" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {siteConfig.doctor.professionalTraining.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
+                className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-5 sm:p-6 transition-shadow hover:shadow-sm"
+              >
+                <p className="text-xs font-medium text-[#1769D2]">
+                  {t(item.category)}
+                  {item.year && (
+                    <>
+                      <span className="mx-1.5 text-[#172B4D]/35" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="text-[#172B4D]/70 tabular-nums">
+                        {tn(item.year)}
+                      </span>
+                    </>
+                  )}
+                </p>
+                <h3 className="mt-1.5 text-base sm:text-lg font-bold text-[#0B2D5C] leading-snug">
+                  {tn(item.title)}
+                </h3>
+                <p className="mt-1.5 text-sm text-[#172B4D]/80 leading-relaxed">
+                  {tn(item.detail)}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

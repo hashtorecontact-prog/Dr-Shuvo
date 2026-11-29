@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { treatmentsData } from '../data/treatments';
+import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import type { TreatmentGroupId } from '../types/content';
@@ -18,10 +19,17 @@ import { AppointmentBanner } from '../components/AppointmentBanner';
 type FilterId = 'all' | TreatmentGroupId;
 
 export function TreatmentsPage() {
-  const { t, tn, tList } = useLanguage();
+  const { lang, t, tn, tList } = useLanguage();
   const [activeGroup, setActiveGroup] = useState<FilterId>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const arthroscopyTrainings = siteConfig.doctor.professionalTraining.slice(0, 2);
+  const arthroscopyRelatedTreatments = treatmentsData.filter((item) =>
+    ['acl-injury', 'meniscus-injury', 'rotator-cuff-injuries', 'shoulder-pain'].includes(
+      item.slug
+    )
+  );
 
   const filterTabs: Array<{ id: FilterId; label: { bn: string; en: string } }> = [
     { id: 'all', label: translations.treatments.groups.all },
@@ -208,6 +216,92 @@ export function TreatmentsPage() {
             <p className="text-xs sm:text-sm text-[#172B4D]/80 leading-relaxed">
               {t(translations.treatments.medicalNotice)}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Arthroscopy Surgery – Knee & Shoulder Section */}
+      <section className="py-14 sm:py-16 bg-[#F6F8FB] border-y border-[#0B2D5C]/8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-7">
+              <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+                {t(translations.treatments.arthroscopySection.kicker)}
+              </p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C] leading-snug">
+                {t(translations.treatments.arthroscopySection.heading)}
+              </h2>
+              <p className="mt-4 text-base text-[#172B4D]/85 leading-relaxed">
+                {tn(translations.treatments.arthroscopySection.description)}
+              </p>
+              <p className="mt-3 text-sm sm:text-base text-[#172B4D]/80 leading-relaxed">
+                {t(translations.treatments.arthroscopySection.conservativeNote)}
+              </p>
+
+              <div className="mt-6">
+                <p className="text-xs font-semibold text-[#172B4D]/65">
+                  {t(translations.treatments.arthroscopySection.relatedLinksLabel)}
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {arthroscopyRelatedTreatments.map((related) => (
+                    <Link
+                      key={related.id}
+                      to={`/treatments/${related.slug}`}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#0B2D5C]/15 bg-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#1769D2] hover:text-white hover:border-[#1769D2]"
+                    >
+                      <span>{t(related.title)}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              {arthroscopyTrainings.map((training) => (
+                <div
+                  key={training.id}
+                  className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-5 sm:p-6"
+                >
+                  <p className="text-xs font-medium text-[#1769D2]">
+                    {t(training.category)}
+                    {training.year && (
+                      <>
+                        <span
+                          className="mx-1.5 text-[#172B4D]/35"
+                          aria-hidden="true"
+                        >
+                          ·
+                        </span>
+                        <span className="text-[#172B4D]/70 tabular-nums">
+                          {tn(training.year)}
+                        </span>
+                      </>
+                    )}
+                  </p>
+                  <h3 className="mt-1.5 text-base sm:text-lg font-bold text-[#0B2D5C] leading-snug">
+                    {tn(training.title)}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-[#172B4D]/80 leading-relaxed">
+                    {tn(training.detail)}
+                  </p>
+                </div>
+              ))}
+
+              <div className="pt-1">
+                <Link
+                  to="/about"
+                  className="inline-flex min-h-[42px] items-center gap-2 text-sm font-semibold text-[#1769D2] hover:text-[#0B2D5C] transition-colors"
+                >
+                  <span>
+                    {lang === 'bn'
+                      ? 'ডাক্তারের সকল প্রশিক্ষণ ও যোগ্যতা দেখুন'
+                      : 'View Full Training & Credentials'}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

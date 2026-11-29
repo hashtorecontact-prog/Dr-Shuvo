@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CheckCircle2,
   Clock,
+  GraduationCap,
   MapPin,
   Phone,
 } from 'lucide-react';
@@ -18,7 +19,7 @@ import { ConferenceGallery } from '../components/ConferenceGallery';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
 export function AboutPage() {
-  const { lang, t, tn, tList } = useLanguage();
+  const { lang, t, tn, formatNum, tList } = useLanguage();
 
   return (
     <>
@@ -125,59 +126,139 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Academic Qualifications & Experience (Editable Placeholders Only) */}
+      {/* Professional Training & Credentials (Separate Training & Education Subsections) */}
       <section className="py-14 sm:py-16 bg-[#F6F8FB]">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8">
+          <div className="max-w-2xl">
+            <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+              {t(translations.about.credentialsKicker)}
+            </p>
+            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
+              {t(translations.about.credentialsHeading)}
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+            {/* Subsection 1: Professional Training & Fellowships */}
+            <div className="lg:col-span-7 rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#1769D2]">
                   <Award className="h-5 w-5" />
                 </div>
-                <h2 className="text-xl font-bold text-[#0B2D5C]">
-                  {t(translations.about.qualificationsHeading)}
-                </h2>
+                <h3 className="text-xl font-bold text-[#0B2D5C]">
+                  {t(translations.about.trainingSubsectionHeading)}
+                </h3>
               </div>
 
-              <div className="mt-6 space-y-4">
-                {siteConfig.doctor.qualifications.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-xl border border-[#0B2D5C]/10 bg-[#F6F8FB] p-4"
-                  >
-                    <p className="text-sm font-semibold text-[#0B2D5C]">
-                      {t(item.degree)}
-                    </p>
-                    <p className="mt-1 text-xs sm:text-sm text-[#172B4D]/75">
-                      {t(item.institution)}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <ol className="relative mt-6 space-y-4 before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-px before:bg-[#0B2D5C]/15">
+                {siteConfig.doctor.professionalTraining.map((item, idx) => {
+                  const stepLabel =
+                    lang === 'bn'
+                      ? ['০১', '০২', '০৩', '০৪'][idx] || String(idx + 1)
+                      : `0${idx + 1}`;
+                  return (
+                    <motion.li
+                      key={item.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.25, delay: idx * 0.04 }}
+                      className="relative pl-11"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="font-num absolute left-0 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#1769D2]/30 bg-[#EAF4FF] text-xs font-bold text-[#0B2D5C]"
+                      >
+                        {formatNum(stepLabel)}
+                      </span>
 
-              <p className="mt-4 text-xs text-[#172B4D]/65 leading-relaxed">
-                {t(translations.about.qualificationsNote)}
-              </p>
+                      <div className="rounded-xl border border-[#0B2D5C]/10 bg-[#F6F8FB] p-4 sm:p-5 transition-colors hover:border-[#1769D2]/30">
+                        <p className="text-xs font-medium text-[#1769D2]">
+                          {t(item.category)}
+                          {item.year && (
+                            <>
+                              <span
+                                className="mx-1.5 text-[#172B4D]/35"
+                                aria-hidden="true"
+                              >
+                                ·
+                              </span>
+                              <span className="text-[#172B4D]/70 tabular-nums">
+                                {tn(item.year)}
+                              </span>
+                            </>
+                          )}
+                        </p>
+                        <h4 className="mt-1 text-base font-bold text-[#0B2D5C] leading-snug">
+                          {tn(item.title)}
+                        </h4>
+                        <p className="mt-1 text-sm text-[#172B4D]/80 leading-relaxed">
+                          {tn(item.detail)}
+                        </p>
+                      </div>
+                    </motion.li>
+                  );
+                })}
+              </ol>
             </div>
 
-            <div className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#1769D2]">
-                  <BriefcaseMedical className="h-5 w-5" />
+            {/* Subsection 2: Academic Education & Clinical Practice */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#1769D2]">
+                    <GraduationCap className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0B2D5C]">
+                    {t(translations.about.educationSubsectionHeading)}
+                  </h3>
                 </div>
-                <h2 className="text-xl font-bold text-[#0B2D5C]">
-                  {t(translations.about.experienceHeading)}
-                </h2>
+
+                <ol className="relative mt-6 space-y-4 before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-px before:bg-[#0B2D5C]/15">
+                  {siteConfig.doctor.qualifications.map((item, idx) => (
+                    <motion.li
+                      key={idx}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.25, delay: idx * 0.05 }}
+                      className="relative pl-11"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-[#0B2D5C]/20 bg-white"
+                      >
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#1769D2]" />
+                      </span>
+
+                      <div className="rounded-xl border border-[#0B2D5C]/10 bg-[#F6F8FB] p-4 transition-colors hover:border-[#1769D2]/30">
+                        <h4 className="text-base font-bold text-[#0B2D5C] leading-snug">
+                          {tn(item.degree)}
+                        </h4>
+                        <p className="mt-1 text-sm text-[#172B4D]/80 leading-relaxed">
+                          {tn(item.institution)}
+                        </p>
+                      </div>
+                    </motion.li>
+                  ))}
+                </ol>
               </div>
 
-              <div className="mt-6 space-y-4">
-                <div className="rounded-xl border border-[#0B2D5C]/10 bg-[#F6F8FB] p-4">
+              <div className="rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#1769D2]">
+                    <BriefcaseMedical className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#0B2D5C]">
+                    {t(translations.about.experienceHeading)}
+                  </h3>
+                </div>
+
+                <div className="mt-4 space-y-3">
                   <p className="text-sm text-[#172B4D]/85 leading-relaxed">
                     {t(siteConfig.doctor.experiencePlaceholder)}
                   </p>
-                </div>
-                <div className="rounded-xl border border-[#0B2D5C]/10 bg-[#F6F8FB] p-4">
-                  <p className="text-sm text-[#172B4D]/85 leading-relaxed">
+                  <p className="text-xs text-[#172B4D]/65 leading-relaxed border-t border-[#0B2D5C]/8 pt-3">
                     {t(siteConfig.doctor.affiliationsPlaceholder)}
                   </p>
                 </div>

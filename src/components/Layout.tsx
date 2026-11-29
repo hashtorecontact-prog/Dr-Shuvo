@@ -1,16 +1,27 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingCallButton } from './FloatingCallButton';
+import { ScrollToTopButton } from './ScrollToTopButton';
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  useLayoutEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, hash]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#172B4D]">
@@ -25,6 +36,7 @@ export function Layout() {
         <Outlet />
       </motion.main>
       <Footer />
+      <ScrollToTopButton />
       <FloatingCallButton />
     </div>
   );

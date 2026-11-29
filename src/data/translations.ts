@@ -61,6 +61,22 @@ export const translations = {
       bn: 'সম্পূর্ণ পরিচিতি দেখুন',
       en: 'View Full Profile',
     },
+    trainingSectionKicker: {
+      bn: 'পেশাগত প্রশিক্ষণ',
+      en: 'Specialized Training',
+    },
+    trainingSectionHeading: {
+      bn: 'পেশাগত প্রশিক্ষণ ও ফেলোশিপ',
+      en: 'Professional Training & Fellowships',
+    },
+    trainingSectionSub: {
+      bn: 'আর্থ্রোস্কোপিক সার্জারি, মাস্কুলোস্কেলেটাল আল্ট্রাসাউন্ড ও ট্রমা ব্যবস্থাপনায় বিশেষায়িত প্রশিক্ষণ।',
+      en: 'Dedicated postgraduate training in arthroscopic surgery, musculoskeletal ultrasound in pain medicine, and orthopedic trauma care.',
+    },
+    trainingAboutLink: {
+      bn: 'সম্পূর্ণ প্রশিক্ষণ ও শিক্ষাগত যোগ্যতা দেখুন',
+      en: 'View Full Credentials & Education',
+    },
     treatmentsSectionKicker: { bn: 'চিকিৎসা ক্ষেত্রসমূহ', en: 'Clinical Focus Areas' },
     treatmentsSectionHeading: {
       bn: 'প্রধান অর্থোপেডিক ও স্পোর্টস ইনজুরি চিকিৎসা',
@@ -187,17 +203,25 @@ export const translations = {
       bn: 'একজন রোগীর সঠিক সুস্থতার শুরু হয় তাঁর কথা মনোযোগ দিয়ে শোনা এবং ব্যথার প্রকৃত কারণ ব্যাখ্যা করার মাধ্যমে। ওয়ারীস্থ চেম্বারে প্রতিটি রোগীকে পর্যাপ্ত সময় নিয়ে পরীক্ষা করা হয় এবং ঝুঁকি ও সুবিধাসমূহ স্পষ্টভাবে জানিয়ে চিকিৎসা পরিকল্পনা নির্ধারণ করা হয়।',
       en: 'Effective recovery starts with listening carefully to the patient and explaining the underlying cause of discomfort clearly. At the Wari chamber, consultations prioritize attentive clinical examination and transparent discussion of conservative and procedural options.',
     },
-    qualificationsHeading: {
-      bn: 'শিক্ষাগত যোগ্যতা ও সনদসমূহ',
-      en: 'Academic Qualifications & Credentials',
+    credentialsKicker: {
+      bn: 'যোগ্যতা ও প্রশিক্ষণ',
+      en: 'Training & Education',
     },
-    qualificationsNote: {
-      bn: 'দ্রষ্টব্য: শুধুমাত্র যাচাইকৃত ও ডাক্তার কর্তৃক অনুমোদিত ডিগ্রি এবং নিবন্ধন তথ্য এখানে প্রদর্শনের জন্য নির্ধারিত।',
-      en: 'Note: Only verified academic degrees and medical registrations approved by the doctor should be listed here.',
+    credentialsHeading: {
+      bn: 'পেশাগত প্রশিক্ষণ ও অর্জন',
+      en: 'Professional Training & Credentials',
+    },
+    trainingSubsectionHeading: {
+      bn: 'পেশাগত প্রশিক্ষণ ও ফেলোশিপ',
+      en: 'Professional Training & Fellowships',
+    },
+    educationSubsectionHeading: {
+      bn: 'শিক্ষাগত যোগ্যতা',
+      en: 'Academic Education',
     },
     experienceHeading: {
-      bn: 'পেশাগত অভিজ্ঞতা ও কর্মক্ষেত্র',
-      en: 'Clinical Experience & Affiliations',
+      bn: 'ক্লিনিক্যাল অনুশীলন ও চেম্বার',
+      en: 'Clinical Practice & Chamber',
     },
     interestsHeading: {
       bn: 'ক্লিনিক্যাল আগ্রহের প্রধান ক্ষেত্রসমূহ',
@@ -265,6 +289,28 @@ export const translations = {
     medicalNotice: {
       bn: 'চিকিৎসা সংক্রান্ত সচেতনতামূলক দ্রষ্টব্য: এই তথ্যসমূহ কেবল প্রাথমিক রোগী-শিক্ষার উদ্দেশ্যে প্রণীত এবং চিকিৎসকের চূড়ান্ত পর্যালোচনা সাপেক্ষ। প্রতিটি রোগীর শারীরিক অবস্থা ভিন্ন হওয়ায় ব্যক্তিগত চিকিৎসা পরিকল্পনা কেবল সরাসরি ক্লিনিক্যাল পরীক্ষার পরই নির্ধারণ করা সম্ভব।',
       en: 'Medical Responsibility Notice: This content is intended strictly for general patient education and is subject to ongoing clinical review by the specialist. No single treatment fits every patient; an individualized plan requires in-person clinical evaluation.',
+    },
+    arthroscopySection: {
+      kicker: {
+        bn: 'বিশেষায়িত আর্থ্রোস্কোপিক চিকিৎসা ও প্রশিক্ষণ',
+        en: 'Specialized Surgical Training & Evaluation',
+      },
+      heading: {
+        bn: 'হাঁটু ও কাঁধের আর্থ্রোস্কোপিক সার্জারি',
+        en: 'Arthroscopy Surgery – Knee & Shoulder',
+      },
+      description: {
+        bn: 'ডাঃ মোঃ আশিকুর রহমান শুভ আর্থ্রোস্কোপিক সার্জারিতে পেশাগত প্রশিক্ষণ গ্রহণ করেছেন। এর মধ্যে অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে ফেলোশিপ এবং ২০২৫ সালে এনআইটিওআর-এ ৬ মাসব্যাপী হাতে-কলমে আর্থ্রোস্কোপিক প্রশিক্ষণ অন্তর্ভুক্ত।',
+        en: 'Dr. Md. Ashiqur Rahman Shuvo has professional training in arthroscopic surgery, including a Fellowship under the guidance of Professor Dr. Amit Joshi and six months of hands-on arthroscopic training at NITOR in 2025.',
+      },
+      conservativeNote: {
+        bn: 'হাঁটু বা কাঁধের প্রতিটি আঘাতেই সার্জারির প্রয়োজন হয় না। অনেক লিগামেন্ট, টেন্ডন ও জয়েন্টের সমস্যা ফিজিওথেরাপি, ওষুধ ও জীবনযাত্রার পরিবর্তনের মাধ্যমেই উপশম হয়। কেবল ক্লিনিক্যাল পরীক্ষা ও ইমেজিং অনুযায়ী প্রয়োজন হলেই আর্থ্রোস্কোপিক সার্জারির পরামর্শ দেওয়া হয়।',
+        en: 'Not every knee or shoulder injury requires surgery. Many ligament, tendon, and joint conditions respond well to structured physiotherapy, medication, and activity modification. Arthroscopic evaluation is considered only when clinically indicated.',
+      },
+      relatedLinksLabel: {
+        bn: 'সংশ্লিষ্ট হাঁটু ও কাঁধের চিকিৎসা নির্দেশিকা:',
+        en: 'Related Knee & Shoulder Guides:',
+      },
     },
   },
   journals: {
@@ -462,6 +508,10 @@ export const translations = {
     quickLinks: { bn: 'গুরুত্বপূর্ণ লিংক', en: 'Quick Links' },
     clinicInfo: { bn: 'চেম্বারের তথ্য', en: 'Chamber Details' },
     schedule: { bn: 'রোগী দেখার সময়', en: 'Visiting Schedule' },
+    fellowshipNote: {
+      bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ (অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে)',
+      en: 'Fellowship in Arthroscopy Surgery (under Prof. Dr. Amit Joshi)',
+    },
     medicalDisclaimer: {
       bn: 'এই ওয়েবসাইটের সকল তথ্য কেবল রোগী সচেতনতার উদ্দেশ্যে প্রদান করা হয়েছে; এটি সরাসরি চিকিৎসকের পরামর্শের বিকল্প নয়।',
       en: 'Information on this website is intended for general patient education and does not substitute an in-person medical consultation.',
