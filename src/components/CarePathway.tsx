@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CalendarCheck, ClipboardCheck, ShieldCheck, Stethoscope } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
+import { translations } from '../data/translations';
 
 const PATHWAY_STEPS = [
   {
@@ -9,16 +10,16 @@ const PATHWAY_STEPS = [
     stepBn: '০১',
     icon: CalendarCheck,
     title: {
-      bn: 'সহজ সিরিয়াল ও প্রাথমিক তথ্য',
+      bn: 'সহজ অ্যাপয়েন্টমেন্ট ও প্রস্তুতি',
       en: 'Simple Booking & Intake',
     },
     summary: {
-      bn: 'ফোন কল বা অনলাইন অনুরোধের মাধ্যমে ওয়ারী চেম্বারে সুবিধাজনক সন্ধ্যাবেলার সময় নির্ধারণ।',
-      en: 'Call our clinic desk or send an appointment request for an evening slot in Wari.',
+      bn: 'ফোনে বা অনলাইন অনুরোধের মাধ্যমে আপনি ওয়ারী চেম্বারে সন্ধ্যাবেলার সুবিধাজনক সময় নির্ধারণ করতে পারেন।',
+      en: 'You can call our clinic desk or submit an inquiry to schedule an evening appointment in Wari.',
     },
     detail: {
-      bn: 'আপনার পূর্ববর্তী কোনো এক্স-রে, এমআরআই রিপোর্ট বা চলমান ওষুধের তালিকা থাকলে চেম্বারে আসার সময় সাথে আনুন—এতে মূল্যায়ন আরও দ্রুত ও সুনির্দিষ্ট হয়।',
-      en: 'Bring any prior X-rays, MRI reports, or medication lists to help the specialist review your complete clinical history smoothly.',
+      bn: 'আগে করা কোনো এক্স-রে, এমআরআই (MRI) রিপোর্ট বা চলমান ওষুধের প্রেসক্রিপশন থাকলে সাথে আনবেন; এতে আমি আপনার সম্পূর্ণ ইতিহাস দ্রুত ও নির্ভুলভাবে পর্যালোচনা করতে পারি।',
+      en: 'Please bring any prior X-rays, MRI reports, or current medication lists so I can review your full medical history accurately.',
     },
   },
   {
@@ -26,16 +27,16 @@ const PATHWAY_STEPS = [
     stepBn: '০২',
     icon: Stethoscope,
     title: {
-      bn: 'মনোযোগী শারীরিক পরীক্ষা',
+      bn: 'নিখুঁত শারীরিক পরীক্ষা',
       en: 'Focused Joint & Motion Exam',
     },
     summary: {
-      bn: 'জয়েন্টের নড়াচড়া, লিগামেন্টের স্থিতিশীলতা এবং ব্যথার প্রকৃত উৎস সরাসরি পরীক্ষা।',
-      en: 'Hands-on evaluation of joint stability, range of motion, and neuromuscular strength.',
+      bn: 'পরামর্শের সময় আমি জয়েন্টের নড়াচড়া, লিগামেন্টের স্থিতিশীলতা এবং ব্যথার মূল উৎস সরাসরি পরীক্ষা করি।',
+      en: 'During your visit, I examine joint stability, range of motion, and muscle strength directly.',
     },
     detail: {
-      bn: 'হাড়, তরুণাস্থি, লিগামেন্ট নাকি স্নায়ু—কোথা থেকে ব্যথার উৎপত্তি তা আলাদাভাবে পরীক্ষা করা হয় এবং কেবল ক্লিনিক্যালি প্রয়োজন হলেই ইমেজিং পরামর্শ দেওয়া হয়।',
-      en: 'Structured orthopedic tests distinguish tendon, cartilage, ligament, or nerve sources—recommending imaging only when clinically warranted.',
+      bn: 'ব্যথাটি হাড়, তরুণাস্থি, লিগামেন্ট নাকি স্নায়ু থেকে আসছে তা আমি ক্লিনিক্যাল পরীক্ষার মাধ্যমে যাচাই করি এবং কেবল প্রয়োজন হলেই এক্স-রে বা এমআরআই করার পরামর্শ দিই।',
+      en: 'Using structured orthopedic tests, I distinguish bone, cartilage, ligament, or nerve sources—recommending imaging only when clinically warranted.',
     },
   },
   {
@@ -43,16 +44,16 @@ const PATHWAY_STEPS = [
     stepBn: '০৩',
     icon: ClipboardCheck,
     title: {
-      bn: 'স্বচ্ছ ও ব্যক্তিকেন্দ্রিক পরিকল্পনা',
+      bn: 'ব্যক্তিগত ও স্বচ্ছ চিকিৎসা পরিকল্পনা',
       en: 'Individualized Care Plan',
     },
     summary: {
-      bn: 'অপ্রয়োজনীয় হস্তক্ষেপ এড়িয়ে বয়স, কাজ ও আঘাতের মাত্রা অনুযায়ী বাস্তবসম্মত চিকিৎসা।',
-      en: 'Clear explanation of options tailored to your age, profession, and activity goals.',
+      bn: 'রোগীর বয়স, পেশা ও আঘাতের মাত্রা বিবেচনা করে আমি অপ্রয়োজনীয় চিকিৎসা এড়িয়ে বাস্তবসম্মত পরিকল্পনা সাজাই।',
+      en: 'Considering your age, profession, and daily demands, I recommend a clear plan tailored to your needs.',
     },
     detail: {
-      bn: 'সব রোগীর ক্ষেত্রে সার্জারি বা একই ওষুধ প্রয়োজন হয় না। ফিজিওথেরাপি, ব্রেসিং, ওষুধ বা প্রয়োজনে প্রসিডিউরের সুবিধা-অসুবিধা সহজ ভাষায় বুঝিয়ে দেওয়া হয়।',
-      en: 'Whether structured physiotherapy, targeted symptom relief, bracing, or procedural care, every option is explained clearly before deciding.',
+      bn: 'সব রোগীর ক্ষেত্রে সার্জারি বা একই ওষুধের প্রয়োজন হয় না; তাই ফিজিওথেরাপি, ব্রেস, ওষুধ কিংবা প্রয়োজনে সার্জিক্যাল চিকিৎসার প্রতিটি দিক আমি সহজ ভাষায় বুঝিয়ে বলি।',
+      en: 'Not every condition requires medication or surgery, so I explain the benefits and limits of physiotherapy, bracing, medication, or procedural care clearly before we decide.',
     },
   },
   {
@@ -60,16 +61,16 @@ const PATHWAY_STEPS = [
     stepBn: '০৪',
     icon: ShieldCheck,
     title: {
-      bn: 'নিরাপদ পুনর্বাসন ও ফলো-আপ',
+      bn: 'ধাপে ধাপে পুনর্বাসন ও ফলো-আপ',
       en: 'Guided Recovery & Prevention',
     },
     summary: {
-      bn: 'দৈনন্দিন ভঙ্গি সংশোধন, নিরাপদ ব্যায়াম এবং পুনরায় আঘাত প্রতিরোধের নির্দেশনা।',
-      en: 'Progressive milestones for safe return to work, daily prayer/mobility, or sport.',
+      bn: 'ব্যথা নিয়ন্ত্রণের পাশাপাশি আমি দৈনন্দিন ভঙ্গি সংশোধন, নিরাপদ ব্যায়াম এবং পুনরায় আঘাত প্রতিরোধের নির্দেশনা দিই।',
+      en: 'I outline clear milestones so you can return safely to daily tasks, prayer and mobility, work, or sport.',
     },
     detail: {
-      bn: 'সঠিক পুনর্বাসন সম্পূর্ণ করলে জয়েন্টের স্থিতিশীলতা ফিরে আসে এবং ভবিষ্যতে বারবার ব্যথা বা মচকানোর ঝুঁকি কমে যায়।',
-      en: 'Consistent follow-up and progressive balance/strength exercises protect the joint and reduce the chance of repeat injury.',
+      bn: 'নিয়মিত ফলো-আপ ও ধাপে ধাপে পুনর্বাসন ব্যায়াম অনুসরণ করলে জয়েন্টের শক্তি ও ভারসাম্য ফিরে আসে এবং ভবিষ্যতে বারবার ব্যথা বা মচকানোর ঝুঁকি কমে যায়।',
+      en: 'Consistent follow-up and progressive balance and strength exercises help protect your joint and reduce the risk of repeat injury.',
     },
   },
 ];
@@ -85,12 +86,10 @@ export function CarePathway() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
-            {lang === 'bn' ? 'চিকিৎসা প্রক্রিয়া' : 'Patient Care Pathway'}
+            {t(translations.carePathway.kicker)}
           </p>
           <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
-            {lang === 'bn'
-              ? 'ক্লিনিকে পরামর্শ থেকে সুস্থতা—ধাপে ধাপে আপনার যাত্রা'
-              : 'How Your Orthopedic Consultation Works'}
+            {t(translations.carePathway.heading)}
           </h2>
         </div>
 
@@ -181,7 +180,9 @@ export function CarePathway() {
                       <button
                         key={s.step}
                         type="button"
-                        aria-label={`Step ${s.step}`}
+                        aria-label={`${t(translations.carePathway.stepLabel)} ${
+                          lang === 'bn' ? s.stepBn : s.step
+                        }`}
                         onClick={() => setActiveIndex(idx)}
                         className={`h-2.5 rounded-full transition-all cursor-pointer ${
                           idx === activeIndex
@@ -198,7 +199,7 @@ export function CarePathway() {
                     }
                     className="text-xs sm:text-sm font-semibold text-[#EAF4FF] hover:text-white cursor-pointer"
                   >
-                    {lang === 'bn' ? 'পরবর্তী ধাপ →' : 'Next Step →'}
+                    {t(translations.carePathway.nextStep)}
                   </button>
                 </div>
               </motion.div>

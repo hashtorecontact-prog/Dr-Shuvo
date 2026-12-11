@@ -38,6 +38,10 @@ function splitNumericSegments(text: string): React.ReactNode {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang === 'bn' || urlLang === 'en') {
+        return urlLang;
+      }
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'bn' || saved === 'en') {
         return saved;

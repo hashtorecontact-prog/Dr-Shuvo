@@ -15,12 +15,12 @@ export const blogsPart1: BlogArticle[] = [
     publishedDateDisplay: { bn: '১৮ অক্টোবর ২০২৬', en: 'Oct 18, 2026' },
     readingTime: { bn: '৫ মিনিট পাঠ', en: '5 min read' },
     title: {
-      bn: 'ফ্রোজেন শোল্ডার: লক্ষণ, কারণ এবং চিকিৎসা পদ্ধতি',
-      en: 'Frozen Shoulder: Symptoms, Causes and Treatment',
+      bn: 'ফ্রোজেন শোল্ডার: লক্ষণ, কারণ এবং চিকিৎসাপদ্ধতি',
+      en: 'Frozen Shoulder: Symptoms, Causes, and Treatment',
     },
     excerpt: {
-      bn: 'কাঁধ জমে যাওয়া বা অ্যাডহেসিভ ক্যাপসুলাইটিস কেন হয়, এর তিনটি ধাপ কী এবং নিরাপদ ফিজিওথেরাপি ও চিকিৎসার ভূমিকা জানুন।',
-      en: 'Learn why adhesive capsulitis causes progressive shoulder stiffness, how its stages unfold, and what conservative care involves.',
+      bn: 'কাঁধ জমে যাওয়া বা অ্যাডহেসিভ ক্যাপসুলাইটিস কেন হয়, এর তিনটি পর্যায় কীভাবে প্রকাশ পায় এবং নিরাপদ ফিজিওথেরাপি ও চিকিৎসার ভূমিকা আমি এখানে সহজভাবে ব্যাখ্যা করেছি।',
+      en: 'In this guide, I explain why adhesive capsulitis causes progressive shoulder stiffness, how its three phases unfold, and what guided recovery involves.',
     },
     sections: [
       {
@@ -30,12 +30,12 @@ export const blogsPart1: BlogArticle[] = [
         },
         paragraphs: {
           bn: [
-            'ফ্রোজেন শোল্ডার বা অ্যাডহেসিভ ক্যাপসুলাইটিস হলো কাঁধের জয়েন্টের চারপাশের তন্তুময় আবরণ (জয়েন্ট ক্যাপসুল) মোটা, প্রদাহযুক্ত ও শক্ত হয়ে যাওয়ার একটি অবস্থা। এর ফলে বাহু স্বাভাবিক পরিসরে তোলা বা ঘোরানো ক্রমেই কষ্টকর হয়ে ওঠে।',
-            'অনেক সময় সুনির্দিষ্ট কোনো আঘাত ছাড়াই এটি শুরু হতে পারে। তবে ডায়াবেটিস, থাইরয়েড সমস্যা, কিংবা কোনো আঘাত বা অস্ত্রোপচারের পর দীর্ঘদিন হাত না নাড়িয়ে রাখলে ঝুঁকি কিছুটা বেশি দেখা যায়।',
+            'ফ্রোজেন শোল্ডার—চিকিৎসাবিজ্ঞানের ভাষায় যা অ্যাডহেসিভ ক্যাপসুলাইটিস নামে পরিচিত—হলো কাঁধের জয়েন্টের চারপাশের পাতলা আবরণ বা ক্যাপসুল প্রদাহযুক্ত, মোটা ও শক্ত হয়ে যাওয়ার একটি সমস্যা। আবরণটি সংকুচিত হয়ে পড়ায় স্বাভাবিকভাবে হাত তোলা বা ঘোরানো ক্রমেই কষ্টকর হয়ে ওঠে।',
+            'অনেক সময় কোনো স্পষ্ট আঘাত ছাড়াই এটি শুরু হতে পারে। তবে ডায়াবেটিস, থাইরয়েড সমস্যা, কিংবা কোনো আঘাত বা অস্ত্রোপচারের পর দীর্ঘদিন হাত না নাড়িয়ে রাখলে এই সমস্যার ঝুঁকি তুলনামূলক বেশি থাকে।',
           ],
           en: [
-            'Frozen shoulder—medically known as adhesive capsulitis—develops when the connective tissue capsule surrounding the shoulder joint becomes inflamed, thickened, and tight. As the capsule contracts, moving the arm freely becomes progressively more difficult.',
-            'While it can arise without a clear trigger, it is seen more commonly in individuals living with diabetes, thyroid conditions, or after prolonged shoulder immobilization following an injury or surgery.',
+            'Frozen shoulder—medically known as adhesive capsulitis—develops when the connective tissue capsule surrounding the shoulder joint becomes inflamed, thickened, and tight. As the capsule contracts, raising or rotating the arm becomes progressively more difficult.',
+            'While it can arise without an obvious trigger, it occurs more frequently in people living with diabetes or thyroid conditions, or after prolonged shoulder immobilization following an injury or surgery.',
           ],
         },
       },
@@ -46,45 +46,45 @@ export const blogsPart1: BlogArticle[] = [
         },
         paragraphs: {
           bn: [
-            'সাধারণত ফ্রোজেন শোল্ডার তিনটি পর্যায়ক্রমিক ধাপে অগ্রসর হয়, এবং প্রতিটি ধাপের ব্যবস্থাপনা ভিন্ন হতে পারে:',
+            'সাধারণত ফ্রোজেন শোল্ডার তিনটি ধাপে ধীরে ধীরে অগ্রসর হয়, এবং প্রতিটি ধাপে চিকিৎসার ধরনও কিছুটা ভিন্ন হয়ে থাকে:',
           ],
           en: [
-            'The condition typically progresses gradually across three overlapping clinical phases:',
+            'Frozen shoulder typically progresses gradually through three overlapping stages:',
           ],
         },
         bullets: {
           bn: [
-            'ফ্রিজিং পর্যায় (ব্যথা বৃদ্ধি): কাঁধে হালকা ব্যথা শুরু হয়ে ধীরে ধীরে বাড়ে, বিশেষ করে রাতে আক্রান্ত পাশে কাত হয়ে শুলে ঘুম ভেঙে যায়।',
-            'ফ্রোজেন পর্যায় (শক্ত ভাব): তীব্র ব্যথা কিছুটা কমলেও কাঁধ অনেকটাই জমে যায়—চুল আঁচড়ানো, পোশাক পরা বা পিঠের দিকে হাত নেওয়া কঠিন হয়ে পড়ে।',
-            'থয়িং পর্যায় (ধীরে ধীরে নমনীয়তা ফেরা): সঠিক চিকিৎসা ও নির্দেশিত ব্যায়ামের মাধ্যমে জয়েন্টের পরিসর ক্রমশ পুনরুদ্ধার হতে শুরু করে।',
+            'ফ্রিজিং পর্যায় (ব্যথা বৃদ্ধি): কাঁধে চাপা ব্যথা শুরু হয়ে ধীরে ধীরে বাড়ে। বিশেষ করে রাতে আক্রান্ত কাঁধের দিকে কাত হয়ে শুলে ব্যথায় ঘুম ভেঙে যায়।',
+            'ফ্রোজেন পর্যায় (কাঁধ শক্ত হয়ে যাওয়া): তীব্র ব্যথা কিছুটা কমলেও কাঁধ অনেকটা জমে যায়—চুল আঁচড়ানো, পোশাক পরা বা পিঠের দিকে হাত নেওয়া বেশ কঠিন হয়ে পড়ে।',
+            'থয়িং পর্যায় (ধীরে ধীরে নমনীয়তা ফেরা): সঠিক চিকিৎসা ও নির্দেশিত ব্যায়ামের মাধ্যমে হাত নাড়ানোর পরিসর ধীরে ধীরে স্বাভাবিক হতে শুরু করে।',
           ],
           en: [
-            'Freezing phase: Gradual onset of shoulder aching, often worse at night, accompanied by emerging stiffness.',
-            'Frozen phase: Sharp pain may ease slightly, yet stiffness becomes pronounced, limiting overhead reaching and behind-the-back motion.',
-            'Thawing phase: Range of motion begins to recover slowly with appropriate medical guidance and steady rehabilitation.',
+            'Freezing stage: Gradual onset of shoulder aching, often worse at night, accompanied by emerging stiffness.',
+            'Frozen stage: Sharp pain may settle slightly, yet stiffness becomes pronounced, restricting overhead reaching and behind-the-back movement.',
+            'Thawing stage: Range of motion slowly recovers with appropriate medical care and steady rehabilitation.',
           ],
         },
       },
       {
         heading: {
-          bn: 'নিরাপদ চিকিৎসা ও বিশেষজ্ঞ পরামর্শের ভূমিকা',
-          en: 'Treatment Approaches & Clinical Guidance',
+          bn: 'নিরাপদ চিকিৎসা ও বিশেষজ্ঞ পরামর্শের গুরুত্ব',
+          en: 'Treatment Approaches and Clinical Guidance',
         },
         paragraphs: {
           bn: [
-            'প্রাথমিক অবস্থায় সঠিক রোগ নির্ণয় জরুরি, কারণ কাঁধের সব ব্যথাই ফ্রোজেন শোল্ডার নয়। চিকিৎসক শারীরিক পরীক্ষার মাধ্যমে রোটেটর কাফ বা হাড়ের আর্থ্রাইটিস থেকে এটি আলাদা করেন।',
-            'চিকিৎসায় সাধারণত পর্যায় অনুযায়ী ব্যথা ও প্রদাহ নিয়ন্ত্রণের ওষুধ, কোমল ও নির্দেশিত স্ট্রেচিং ফিজিওথেরাপি এবং প্রয়োজনবোধে নির্দিষ্ট ক্লিনিক্যাল পদ্ধতি নিয়ে আলোচনা করা হয়। জোরপূর্বক বা অতিরিক্ত ব্যথা দিয়ে টানাটানি করলে ক্যাপসুলের প্রদাহ আরও বাড়তে পারে, তাই বিশেষজ্ঞের নির্দেশনা মেনে ব্যায়াম করা উচিত।',
+            'শুরুতেই সঠিক রোগ নির্ণয় খুব জরুরি, কারণ কাঁধের সব ব্যথাই ফ্রোজেন শোল্ডার নয়। ক্লিনিক্যাল পরীক্ষার মাধ্যমে আমি রোটেটর কাফ টিয়ার বা হাড়ের আর্থ্রাইটিস থেকে ফ্রোজেন শোল্ডার আলাদাভাবে শনাক্ত করি।',
+            'চিকিৎসায় আমি সাধারণত পর্যায় অনুযায়ী ব্যথা ও প্রদাহ কমানোর ওষুধ, হালকা ও নির্দেশিত স্ট্রেচিং ফিজিওথেরাপি এবং প্রয়োজনে নির্দিষ্ট মেডিকেল পদ্ধতি নিয়ে রোগীর সাথে আলোচনা করি। প্রদাহের সময় জোর করে বা অতিরিক্ত ব্যথা সহ্য করে হাত টানাটানি করলে সমস্যা আরও বাড়তে পারে; তাই আমি সবসময় ধাপে ধাপে ও নিরাপদ নিয়মে ব্যায়াম করার পরামর্শ দিই।',
           ],
           en: [
-            'Accurate clinical examination is essential because other shoulder conditions—such as rotator cuff tears or arthritis—can feel similar early on. A key hallmark is restriction of both active and assisted passive rotation.',
-            'Management is tailored to the current phase: controlling inflammatory pain first, followed by gentle, supervised range-of-motion stretching. Forcing aggressive stretches during an acutely inflamed phase can worsen discomfort, so guided clinical pacing matters.',
+            'Accurate clinical examination is essential because rotator cuff tears or shoulder arthritis can feel similar early on. When examining patients, I check both active and assisted passive rotation to confirm the diagnosis.',
+            'I match treatment to the current stage—settling inflammatory pain first, then introducing gentle, supervised stretching. Because forcing aggressive stretches during an inflamed phase can worsen pain, I advise gradual, guided pacing.',
           ],
         },
       },
     ],
     keyTakeaway: {
-      bn: 'রাতের ব্যথা ও হাত নাড়ানোর পরিসর কমতে থাকলে দেরি না করে অর্থোপেডিক বিশেষজ্ঞের মাধ্যমে সঠিক ধাপ নির্ণয় ও নিরাপদ পুনর্বাসন শুরু করুন।',
-      en: 'If night shoulder pain and progressive stiffness interfere with daily tasks, consult an orthopedic specialist for stage-appropriate care rather than forcing painful stretches.',
+      bn: 'রাতের ব্যথা ও হাত নাড়ানোর পরিসর কমতে থাকলে জোর করে টানাটানি না করে অর্থোপেডিক বিশেষজ্ঞের পরামর্শে সঠিক ধাপ অনুযায়ী চিকিৎসা নিন।',
+      en: 'If nighttime shoulder pain and stiffness begin limiting daily tasks, consult an orthopedic specialist for stage-appropriate care rather than forcing painful stretches.',
     },
   },
   {
@@ -95,7 +95,7 @@ export const blogsPart1: BlogArticle[] = [
     imageKey: 'sportsKnee',
     imageAlt: {
       bn: 'খেলাধুলার মাঠে হাঁটুর সাপোর্ট ও স্পোর্টস ইনজুরি সচেতনতা',
-      en: 'Athlete wearing dark compression knee sleeve on track',
+      en: 'Athlete wearing a dark compression knee sleeve on a track',
     },
     publishedDate: '2026-10-25',
     publishedDateDisplay: { bn: '২৫ অক্টোবর ২০২৬', en: 'Oct 25, 2026' },
@@ -105,8 +105,8 @@ export const blogsPart1: BlogArticle[] = [
       en: 'Understanding ACL Injuries in Sports',
     },
     excerpt: {
-      bn: 'ফুটবল, ক্রিকেট বা ব্যাডমিন্টনে হঠাৎ মোচড় লাগলে কেন ACL লিগামেন্ট ক্ষতিগ্রস্ত হয় এবং চিকিৎসার পর কীভাবে নিরাপদে খেলায় ফেরা যায়।',
-      en: 'How anterior cruciate ligament injuries happen during pivoting sports, warning signs to watch for, and structured recovery options.',
+      bn: 'ফুটবল, ক্রিকেট বা ব্যাডমিন্টনে হঠাৎ মোচড় লাগলে কেন ACL লিগামেন্ট ক্ষতিগ্রস্ত হয় এবং চিকিৎসার পর কীভাবে নিরাপদে খেলায় ফেরা যায়, তা আমি এখানে তুলে ধরেছি।',
+      en: 'Here, I explain how anterior cruciate ligament injuries occur during pivoting sports, what warning signs to watch for, and how recovery is structured.',
     },
     sections: [
       {
@@ -116,12 +116,12 @@ export const blogsPart1: BlogArticle[] = [
         },
         paragraphs: {
           bn: [
-            'হাঁটুর জয়েন্টের ভেতরে থাকা অ্যান্টেরিয়র ক্রুশিয়েট লিগামেন্ট (ACL) উরুর হাড় (ফিমার) এবং পায়ের নিচের হাড় (টিবিয়া)-এর মধ্যে সামনে-পেছনে ও ঘূর্ণনের সময় স্থিতিশীলতা বজায় রাখে।',
-            'দ্রুত দৌড়ে হঠাৎ থামা, দিক পরিবর্তন করা অথবা লাফ দিয়ে মাটিতে নামার সময় হাঁটুতে অতিরিক্ত ঘূর্ণন বল তৈরি হলে এই লিগামেন্ট টান খেতে বা ছিঁড়ে যেতে পারে।',
+            'হাঁটুর জয়েন্টের ভেতরে থাকা অ্যান্টেরিয়র ক্রুশিয়েট লিগামেন্ট (ACL) উরুর হাড় ও পায়ের নিচের হাড়ের মধ্যে সামনে-পেছনে এবং ঘূর্ণনের সময় ভারসাম্য ও স্থিতিশীলতা বজায় রাখে।',
+            'দ্রুত দৌড়ে হঠাৎ থামা, দিক পরিবর্তন করা অথবা লাফিয়ে মাটিতে নামার সময় হাঁটুতে অতিরিক্ত মোচড় লাগলে এই লিগামেন্ট টান খেতে বা ছিঁড়ে যেতে পারে।',
           ],
           en: [
-            'The anterior cruciate ligament (ACL) sits deep inside the knee joint, preventing the shinbone from sliding too far forward and stabilizing rotational movement during athletic maneuvers.',
-            'In sports like football, cricket, basketball, and badminton, sudden deceleration, sharp cutting movements, or awkward jump landings place substantial rotational torque across the ACL.',
+            'The anterior cruciate ligament (ACL) sits deep inside the knee joint, preventing excessive forward shift of the shinbone and stabilizing rotational movement during sport.',
+            'In sports such as football, cricket, basketball, and badminton, sudden deceleration, sharp cutting maneuvers, or awkward landings place substantial rotational force across the ACL.',
           ],
         },
       },
@@ -132,45 +132,45 @@ export const blogsPart1: BlogArticle[] = [
         },
         paragraphs: {
           bn: [
-            'অনেক খেলোয়াড় আঘাতের মুহূর্তে হাঁটুর ভেতরে একটি “পপ” শব্দ বা অনুভূতি টের পান। এরপর সাধারণত নিচের লক্ষণগুলো দেখা যায়:',
+            'অনেক খেলোয়াড় আঘাতের মুহূর্তে হাঁটুর ভেতরে “পপ” বা ছিঁড়ে যাওয়ার মতো অনুভূতি টের পান। এরপর সাধারণত নিচের লক্ষণগুলো দেখা দেয়:',
           ],
           en: [
-            'Many athletes report hearing or feeling a distinct “pop” at the moment of injury, typically followed by:',
+            'Many athletes notice a distinct “pop” inside the knee at the moment of injury, typically followed by:',
           ],
         },
         bullets: {
           bn: [
             'আঘাতের প্রথম কয়েক ঘণ্টার মধ্যেই হাঁটু উল্লেখযোগ্যভাবে ফুলে ওঠা',
-            'পায়ে পুরো ভর দিতে না পারা এবং হাঁটু ভাঁজ-সোজা করতে অসুবিধা',
-            'হাঁটার বা ঘোরার সময় হাঁটু হঠাৎ “ছেড়ে দিচ্ছে” বা নড়ে যাচ্ছে এমন অস্থির অনুভূতি',
+            'পায়ে পুরো ভর দিতে না পারা এবং হাঁটু পুরোপুরি ভাঁজ বা সোজা করতে অসুবিধা হওয়া',
+            'হাঁটার বা দিক পরিবর্তনের সময় হাঁটু হঠাৎ সরে যাচ্ছে বা ভর ধরে রাখতে পারছে না এমন মনে হওয়া',
           ],
           en: [
-            'Rapid joint swelling within the first few hours due to internal bleeding in the joint',
-            'Pain and reluctance to bear full weight or fully straighten the knee',
-            'A sensation of instability or the knee “giving way” when pivoting or stepping sideways',
+            'Rapid joint swelling within the first few hours',
+            'Pain and difficulty bearing full weight or straightening the knee completely',
+            'A feeling of instability or the knee “giving way” during turns or side-steps',
           ],
         },
       },
       {
         heading: {
-          bn: 'চিকিৎসা পরিকল্পনা সবার জন্য এক নয়',
-          en: 'Individualized Treatment & Rehabilitation',
+          bn: 'সবার জন্য চিকিৎসা পরিকল্পনা এক নয়',
+          en: 'Individualized Treatment and Rehabilitation',
         },
         paragraphs: {
           bn: [
-            'আঘাতের পরপরই হাঁটুকে সুরক্ষিত রাখা, ফোলা কমানো এবং দ্রুত অর্থোপেডিক ও স্পোর্টস ইনজুরি বিশেষজ্ঞের পরীক্ষা করানো জরুরি। ক্লিনিক্যাল টেস্ট ও এমআরআই পরীক্ষার মাধ্যমে শুধু ACL নয়, মেনিস্কাস বা অন্যান্য লিগামেন্টের অবস্থাও যাচাই করা হয়।',
-            'প্রত্যেক রোগীর ক্ষেত্রেই সার্জারি জরুরি এমন নয়—দৈনন্দিন কার্যকলাপের চাহিদা, স্থিতিশীলতার সমস্যা এবং পুনরায় পিভোটিং খেলাধুলায় ফেরার লক্ষ্য অনুযায়ী কাঠামোবদ্ধ ফিজিওথেরাপি অথবা সার্জিক্যাল রিকনস্ট্রাকশন নিয়ে চিকিৎসক বিস্তারিত পরামর্শ দেন। যেকোনো পথই বেছে নেওয়া হোক না কেন, ধৈর্যশীল পুনর্বাসনই নিরাপদ প্রত্যাবর্তনের মূল চাবিকাঠি।',
+            'আঘাতের পরপরই হাঁটু সুরক্ষিত রাখা, ফোলা কমানো এবং অর্থোপেডিক ও স্পোর্টস ইনজুরি বিশেষজ্ঞের মাধ্যমে পরীক্ষা করানো জরুরি। ক্লিনিক্যাল পরীক্ষা ও এমআরআই (MRI)-এর মাধ্যমে আমি শুধু ACL নয়, মেনিস্কাস বা অন্য লিগামেন্টের ক্ষতি হয়েছে কিনা তাও মূল্যায়ন করি।',
+            'সব রোগীর ক্ষেত্রে সার্জারির প্রয়োজন হয় না—রোগীর দৈনন্দিন কাজের ধরন, হাঁটু কতটা অস্থির এবং পুনরায় দ্রুত দিক পরিবর্তনের খেলায় ফেরার লক্ষ্য অনুযায়ী আমি কাঠামোবদ্ধ ফিজিওথেরাপি অথবা ACL রিকনস্ট্রাকশন সার্জারির পরামর্শ দিই। যে পথই বেছে নেওয়া হোক না কেন, ধাপে ধাপে সঠিক পুনর্বাসন সম্পন্ন করার ওপর আমি বিশেষ জোর দিই।',
           ],
           en: [
-            'Prompt specialist assessment helps evaluate not only the ACL, but also potential meniscal or collateral ligament involvement via physical testing and MRI when indicated.',
-            'Treatment is never one-size-fits-all. Depending on knee stability, age, daily demands, and athletic goals, options range from structured neuromuscular physiotherapy to ACL reconstruction counseling. Regardless of path, milestone-based rehabilitation is vital before returning to pivoting sports.',
+            'Prompt specialist assessment evaluates both the ACL and any associated meniscal or collateral ligament injuries. During my evaluation, I use physical stability tests alongside MRI when indicated to see the full picture.',
+            'Because not every injury requires surgery, I tailor my recommendations to your knee stability, daily demands, and athletic goals—guiding you through neuromuscular physiotherapy or counseling you on ACL reconstruction when needed. Whichever path we take, completing milestone-based rehabilitation is vital before returning to pivoting sports.',
           ],
         },
       },
     ],
     keyTakeaway: {
       bn: 'খেলার মাঠে হাঁটু মোচড় খেয়ে দ্রুত ফুলে গেলে খেলা চালিয়ে যাবেন না—সঠিক নির্ণয় ও স্থিতিশীলতা পরীক্ষার জন্য বিশেষজ্ঞের পরামর্শ নিন।',
-      en: 'Do not continue playing on a swollen, unstable knee after a twisting injury; early specialist evaluation guides safe protection and recovery.',
+      en: 'Avoid playing through a swollen, unstable knee after a twisting injury; early orthopedic evaluation guides safe protection and recovery.',
     },
   },
   {
@@ -191,34 +191,34 @@ export const blogsPart1: BlogArticle[] = [
       en: 'Knee Pain: Common Causes and When to Seek Medical Advice',
     },
     excerpt: {
-      bn: 'সিঁড়ি ভাঙতে বা নামাজে বসতে হাঁটুর ব্যথা কেন হয়, কখন ঘরোয়া বিশ্রাম যথেষ্ট আর কোন লক্ষণ দেখলে দ্রুত বিশেষজ্ঞ দেখানো উচিত।',
-      en: 'Understanding everyday and structural triggers behind knee discomfort, and key warning signs that warrant medical consultation.',
+      bn: 'সিঁড়ি ভাঙতে বা নামাজে বসতে হাঁটুতে ব্যথা কেন হয়, কখন বিশ্রাম যথেষ্ট আর কোন লক্ষণ দেখলে দ্রুত পরামর্শ নেওয়া উচিত—এসব বিষয়েই আমি এখানে আলোচনা করেছি।',
+      en: 'In this article, I outline common causes of everyday knee discomfort along with warning signs that call for an orthopedic evaluation.',
     },
     sections: [
       {
         heading: {
-          bn: 'হাঁটুর ব্যথার সাধারণ উৎসসমূহ',
+          bn: 'হাঁটুর ব্যথার সাধারণ কারণসমূহ',
           en: 'Common Sources of Knee Discomfort',
         },
         paragraphs: {
           bn: [
-            'হাঁটু প্রতিদিন শরীরের সম্পূর্ণ ওজন বহন করে এবং চলাফেরা, বসা ও সিঁড়ি ভাঙার সময় কাজ করে। বয়স, কাজের ধরন ও শারীরিক গঠনের ওপর নির্ভর করে হাঁটুর ব্যথার কারণ ভিন্ন হতে পারে:',
+            'হাঁটু প্রতিদিন আমাদের শরীরের সম্পূর্ণ ওজন বহন করে এবং হাঁটাচলা, বসা ও সিঁড়ি ভাঙার সময় নিরন্তর কাজ করে। বয়স, কাজের ধরন ও শারীরিক চাপ অনুযায়ী হাঁটুর ব্যথার কারণ ভিন্ন হতে পারে:',
           ],
           en: [
-            'Because the knee absorbs substantial load during walking, stairs, and squatting, discomfort can stem from several distinct structures:',
+            'Because the knee absorbs considerable load during walking, stairs, and squatting, discomfort can originate from several distinct structures:',
           ],
         },
         bullets: {
           bn: [
-            'অস্টিওআর্থ্রাইটিস: বয়স ও চাপের কারণে জয়েন্টের মসৃণ তরুণাস্থি পাতলা হয়ে যাওয়া।',
-            'প্যাটেলোফেমোরাল বা সামনে হাঁটুর ব্যথা: সিঁড়ি নামা বা দীর্ঘক্ষণ হাঁটু ভাঁজ করে বসলে মালাইচাকির নিচে ব্যথা।',
-            'মেনিস্কাস বা লিগামেন্ট সমস্যা: হঠাৎ মোচড় বা ভারী কাজের পর জয়েন্ট লাইনে ব্যথা ও অস্থিরতা।',
+            'অস্টিওআর্থ্রাইটিস: বয়স ও দীর্ঘদিনের চাপে জয়েন্টের মসৃণ তরুণাস্থি পাতলা হয়ে যাওয়া।',
+            'হাঁটুর সামনের অংশের (প্যাটেলোফেমোরাল) ব্যথা: সিঁড়ি নামা বা দীর্ঘক্ষণ হাঁটু ভাঁজ করে বসলে মালাইচাকির নিচে ব্যথা।',
+            'মেনিস্কাস বা লিগামেন্টের আঘাত: হঠাৎ মোচড় বা ভারী কাজের পর জয়েন্ট লাইনে ব্যথা ও অস্থিরতা।',
             'টেন্ডোনাইটিস বা বার্সাইটিস: অতিরিক্ত দৌড়ানো বা হাঁটু গেড়ে কাজ করার ফলে টেন্ডন বা তরল থলিতে প্রদাহ।',
           ],
           en: [
             'Osteoarthritis: Gradual thinning of protective joint cartilage causing stiffness and weight-bearing ache.',
-            'Patellofemoral strain: Front-of-knee discomfort noticed on stairs, inclines, or after prolonged sitting.',
-            'Meniscal or ligament injury: Joint-line pain, catching, or instability after a twist or awkward step.',
+            'Patellofemoral strain: Pain around the kneecap noticed on stairs, slopes, or after prolonged sitting.',
+            'Meniscal or ligament injury: Joint-line pain, catching, or instability following a twist or awkward step.',
             'Tendinopathy or bursitis: Overuse inflammation around the kneecap tendon or surrounding bursae.',
           ],
         },
@@ -230,22 +230,22 @@ export const blogsPart1: BlogArticle[] = [
         },
         paragraphs: {
           bn: [
-            'হালকা পরিশ্রমজনিত ক্লান্তি অনেক সময় বিশ্রামে সেরে যায়, কিন্তু নিচের যেকোনো লক্ষণ দেখা দিলে স্ব-চিকিৎসা বা ব্যথানাশক ওষুধ দীর্ঘদিন চালিয়ে না গিয়ে চিকিৎসকের পরামর্শ নেওয়া উচিত:',
+            'হালকা পরিশ্রমজনিত ক্লান্তি অনেক সময় বিশ্রামে সেরে যায়, কিন্তু নিচের যেকোনো লক্ষণ দেখা দিলে নিজে থেকে ব্যথার ওষুধ না খেয়ে চিকিৎসকের পরামর্শ নেওয়া উচিত:',
           ],
           en: [
-            'While mild muscle fatigue after unaccustomed activity may settle with brief rest, clinical evaluation is advisable if you experience any of the following:',
+            'While mild muscle soreness after unfamiliar activity may settle with brief rest, clinical evaluation is advisable if you notice any of the following:',
           ],
         },
         bullets: {
           bn: [
-            'দুই-তিন দিনের বিশ্রামের পরও হাঁটুর ব্যথা বা ফোলা না কমলে',
+            'দুই-তিন দিন বিশ্রামের পরও হাঁটুর ব্যথা বা ফোলা না কমলে',
             'হাঁটু পুরোপুরি সোজা করতে না পারলে অথবা ভাঁজ করলে আটকে (লক) গেলে',
             'হাঁটার সময় হাঁটু বেঁকে যাচ্ছে বা ভর ধরে রাখতে পারছে না এমন মনে হলে',
-            'হাঁটু লাল হয়ে গরম হয়ে উঠলে বা সাথে জ্বর থাকলে',
+            'হাঁটু লাল হয়ে গরম হয়ে উঠলে কিংবা সাথে জ্বর থাকলে',
           ],
           en: [
             'Swelling or pain that fails to settle after a few days of reduced load',
-            'Inability to fully straighten or bend the knee, or true joint locking',
+            'Inability to fully straighten or bend the knee, or joint locking',
             'Buckling or instability when standing or turning',
             'Visible redness, marked warmth over the joint, or accompanying fever',
           ],
@@ -253,21 +253,21 @@ export const blogsPart1: BlogArticle[] = [
       },
       {
         heading: {
-          bn: 'দীর্ঘমেয়াদি ব্যথানাশক নিজে থেকে সেবনের ঝুঁকি',
+          bn: 'নিজে থেকে দীর্ঘদিন ব্যথার ওষুধ খাওয়ার ঝুঁকি',
           en: 'Why Self-Medication Should Be Avoided',
         },
         paragraphs: {
           bn: [
-            'চিকিৎসকের পরামর্শ ছাড়া নিয়মিত ব্যথানাশক ওষুধ খেলে পাকস্থলী, কিডনি বা রক্তচাপের ওপর বিরূপ প্রভাব পড়তে পারে এবং এতে মূল রোগটি আড়ালে থেকে যায়। সঠিক রোগ নির্ণয়ের পর পেশী শক্তিশালী করার ব্যায়াম ও উপযুক্ত নির্দেশনাই দীর্ঘমেয়াদে হাঁটুকে সুস্থ রাখতে সাহায্য করে।',
+            'চিকিৎসকের পরামর্শ ছাড়া নিয়মিত ব্যথানাশক ওষুধ খেলে পাকস্থলী, কিডনি ও রক্তচাপের ওপর ক্ষতিকর প্রভাব পড়তে পারে এবং এতে মূল সমস্যাটি আড়ালে থেকে যায়। তাই আমি রোগীদের পরামর্শ দিই—সঠিক রোগ নির্ণয়ের পর পেশী শক্তিশালী করার ব্যায়াম ও উপযুক্ত নির্দেশনা অনুসরণ করতে, যা দীর্ঘমেয়াদে হাঁটু সুস্থ রাখতে সহায়তা করে।',
           ],
           en: [
-            'Relying continuously on over-the-counter painkillers without a diagnosis can mask progressive joint issues and carry gastrointestinal or renal risks. Targeted strengthening and tailored medical guidance address the root mechanics safely.',
+            'Relying continuously on painkillers without a proper diagnosis can mask progressive joint problems while carrying stomach and kidney risks. In my clinic, I focus on identifying the underlying cause so targeted strengthening and guided care can protect the knee safely.',
           ],
         },
       },
     ],
     keyTakeaway: {
-      bn: 'ফোলা, লক হয়ে যাওয়া বা সপ্তাহের পর সপ্তাহ ধরে চলা হাঁটুর ব্যথার ক্ষেত্রে সঠিক কারণ নির্ণয়ের জন্য অর্থোপেডিক মূল্যায়ন করান।',
+      bn: 'হাঁটু ফোলা, লক হয়ে যাওয়া বা সপ্তাহের পর সপ্তাহ ধরে ব্যথা থাকলে সঠিক কারণ নির্ণয়ের জন্য অর্থোপেডিক বিশেষজ্ঞের পরামর্শ নিন।',
       en: 'Persistent swelling, locking, or recurring weight-bearing knee pain warrants an accurate orthopedic evaluation rather than long-term painkiller use.',
     },
   },

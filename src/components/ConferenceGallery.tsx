@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { ExternalLink, Maximize2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
-import { mediaAssets, type MediaAssetKey } from '../data/media';
+import {
+  mediaAssets,
+  mediaDimensions,
+  mediaWebpAssets,
+  type MediaAssetKey,
+} from '../data/media';
+import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import type { BilingualText } from '../types/content';
 
@@ -18,42 +24,42 @@ const CONFERENCE_ITEMS: GalleryItem[] = [
     id: 'event-1',
     imageKey: 'event1',
     title: {
-      bn: 'ক্লিনিক্যাল ও একাডেমিক কনফারেন্স অংশগ্রহণ',
+      bn: 'ক্লিনিক্যাল ও একাডেমিক কনফারেন্স',
       en: 'Medical Conference & Academic Participation',
     },
     caption: {
-      bn: 'অর্থোপেডিক ও স্পোর্টস মেডিসিন বিষয়ক বৈজ্ঞানিক সেমিনার ও পেশাগত মতবিনিময়।',
-      en: 'Scientific seminar participation and specialist orthopedic knowledge exchange.',
+      bn: 'অর্থোপেডিক ও স্পোর্টস মেডিসিন বিষয়ক বৈজ্ঞানিক সেমিনারে আমি সহকর্মী বিশেষজ্ঞদের সাথে জ্ঞান ও অভিজ্ঞতা বিনিময় করি।',
+      en: 'I participate in orthopedic and sports medicine seminars to exchange clinical insights with specialist colleagues.',
     },
   },
   {
     id: 'event-2',
     imageKey: 'event2',
     title: {
-      bn: 'বিশেষজ্ঞ চিকিৎসক সম্মেলন ও কর্মশালা',
+      bn: 'অর্থোপেডিক সিম্পোজিয়াম ও কর্মশালা',
       en: 'Orthopedic Symposium & Workshop',
     },
     caption: {
-      bn: 'আধুনিক জয়েন্ট ও ট্রমা কেয়ার নিয়ে সহকর্মী চিকিৎসকদের সাথে একাডেমিক সেশন।',
-      en: 'Collaborative academic session covering modern joint and musculoskeletal care.',
+      bn: 'আধুনিক জয়েন্ট ও ট্রমা চিকিৎসাবিষয়ক একাডেমিক সেশন এবং কর্মশালায় আমি নিয়মিত অংশগ্রহণ করি।',
+      en: 'I attend collaborative workshops and symposia focused on modern joint and trauma care.',
     },
   },
   {
     id: 'event-3',
     imageKey: 'event3',
     title: {
-      bn: 'মেডিকেল ইভেন্ট ও পেশাগত উপস্থিতি',
+      bn: 'মেডিকেল ইভেন্ট ও পেশাগত কার্যক্রম',
       en: 'Clinical Event & Specialist Engagement',
     },
     caption: {
-      bn: 'চিকিৎসাবিজ্ঞানের চলমান অগ্রগতির সাথে যুক্ত থাকার নিয়মিত একাডেমিক অংশগ্রহণ।',
-      en: 'Ongoing engagement in clinical forums and continuing orthopedic education.',
+      bn: 'চিকিৎসাবিজ্ঞানের সাম্প্রতিক অগ্রগতির সাথে যুক্ত থাকতে আমি নিয়মিত একাডেমিক ফোরাম ও মেডিকেল ইভেন্টে অংশ নিই।',
+      en: 'I stay active in continuing orthopedic education so I can apply up-to-date medical evidence in daily practice.',
     },
   },
 ];
 
 export function ConferenceGallery() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [selected, setSelected] = useState<GalleryItem | null>(null);
 
   return (
@@ -62,14 +68,10 @@ export function ConferenceGallery() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
-              {lang === 'bn'
-                ? 'কনফারেন্স ও মেডিকেল ইভেন্ট'
-                : 'Conferences & Medical Events'}
+              {t(translations.conferenceGallery.kicker)}
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
-              {lang === 'bn'
-                ? 'একাডেমিক ও ক্লিনিক্যাল কার্যক্রমের মুহূর্ত'
-                : 'Academic Seminars & Clinical Community'}
+              {t(translations.conferenceGallery.heading)}
             </h2>
           </div>
 
@@ -80,11 +82,7 @@ export function ConferenceGallery() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[42px] items-center gap-2 self-start rounded-xl border border-[#0B2D5C]/15 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#EAF4FF] whitespace-nowrap"
             >
-              <span>
-                {lang === 'bn'
-                  ? 'অফিশিয়াল ফেসবুক পেজ'
-                  : 'Official Facebook Page'}
-              </span>
+              <span>{t(translations.conferenceGallery.facebookCta)}</span>
               <ExternalLink className="h-4 w-4 text-[#1769D2]" />
             </a>
           )}
@@ -94,6 +92,8 @@ export function ConferenceGallery() {
         <div className="mt-8 grid gap-5 md:grid-cols-12">
           {CONFERENCE_ITEMS.map((item, index) => {
             const isFeature = index === 0;
+            const dims = mediaDimensions[item.imageKey];
+            const webpSrc = mediaWebpAssets[item.imageKey];
             return (
               <motion.button
                 key={item.id}
@@ -109,14 +109,19 @@ export function ConferenceGallery() {
                     : 'md:col-span-3 aspect-[4/3] md:aspect-auto md:min-h-[320px]'
                 }`}
               >
-                <img
-                  src={mediaAssets[item.imageKey]}
-                  alt={t(item.title)}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
+                <picture className="block h-full w-full">
+                  <source type="image/webp" srcSet={webpSrc} />
+                  <img
+                    src={mediaAssets[item.imageKey]}
+                    alt={`${t(item.title)} — ${t(siteConfig.doctor.shortBrand)}`}
+                    width={dims.width}
+                    height={dims.height}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#0B2D5C]/90 via-[#0B2D5C]/30 to-transparent"
@@ -159,18 +164,23 @@ export function ConferenceGallery() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                aria-label={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
+                aria-label={t(translations.conferenceGallery.closeAria)}
                 className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B2D5C]/80 text-white hover:bg-[#0B2D5C] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
 
               <div className="max-h-[75vh] overflow-hidden bg-[#0B2D5C]/5">
-                <img
-                  src={mediaAssets[selected.imageKey]}
-                  alt={t(selected.title)}
-                  className="max-h-[70vh] w-full object-contain bg-[#0B2D5C]"
-                />
+                <picture className="block w-full">
+                  <source type="image/webp" srcSet={mediaWebpAssets[selected.imageKey]} />
+                  <img
+                    src={mediaAssets[selected.imageKey]}
+                    alt={`${t(selected.title)} — ${t(siteConfig.doctor.shortBrand)}`}
+                    width={mediaDimensions[selected.imageKey].width}
+                    height={mediaDimensions[selected.imageKey].height}
+                    className="max-h-[70vh] w-full object-contain bg-[#0B2D5C]"
+                  />
+                </picture>
               </div>
               <div className="p-5 sm:p-6">
                 <h3 className="text-lg font-bold text-[#0B2D5C]">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarCheck, CheckCircle2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
+import { translations } from '../data/translations';
 import { treatmentsData } from '../data/treatments';
 import { ResponsiveImage } from './ResponsiveImage';
 import type { MediaAssetKey } from '../data/media';
@@ -23,20 +24,20 @@ const JOINT_REGIONS: JointRegion[] = [
     id: 'knee',
     label: { bn: 'হাঁটু ও লিগামেন্ট', en: 'Knee & Ligament' },
     subtitle: {
-      bn: 'সিঁড়ি ভাঙতে ব্যথা, ফোলা, এসিএল (ACL) বা মেনিস্কাস আঘাত এবং অস্টিওআর্থ্রাইটিস',
-      en: 'Stair pain, swelling, ACL or meniscal tears, and knee osteoarthritis',
+      bn: 'সিঁড়ি ভাঙতে ব্যথা, হাঁটু ফোলা, ACL বা মেনিস্কাসের আঘাত এবং অস্টিওআর্থ্রাইটিসসহ হাঁটুর বিভিন্ন সমস্যার কারণ আমি পরীক্ষা করে উপযুক্ত চিকিৎসা পরামর্শ দিই।',
+      en: 'I evaluate stair-climbing pain, knee swelling, ACL or meniscal tears, and osteoarthritis to recommend an appropriate care plan.',
     },
     imageKey: 'kneeAnatomy',
     symptoms: {
       bn: [
         'সিঁড়ি ওঠানামা বা নামাজে বসতে হাঁটুতে ব্যথা',
-        'হাঁটু হঠাৎ আটকে যাওয়া (লকিং) বা ফুলে ওঠা',
-        'খেলার মাঠে মোচড়ের পর হাঁটু অস্থির মনে হওয়া',
+        'হাঁটু হঠাৎ আটকে (লক) যাওয়া বা ফুলে ওঠা',
+        'খেলাধুলায় পা মোচড়ানোর পর হাঁটু নড়বড়ে মনে হওয়া',
       ],
       en: [
         'Pain when climbing stairs, squatting, or rising from a chair',
         'Joint locking, clicking, or delayed knee swelling',
-        'Instability or “giving way” after a sports twist',
+        'Instability or “giving way” after a twisting injury',
       ],
     },
     treatmentSlugs: [
@@ -51,15 +52,15 @@ const JOINT_REGIONS: JointRegion[] = [
     id: 'shoulder',
     label: { bn: 'কাঁধ ও রোটেটর কাফ', en: 'Shoulder & Arm' },
     subtitle: {
-      bn: 'ফ্রোজেন শোল্ডার, হাত তুলতে ব্যথা, রাতের ব্যথা এবং রোটেটর কাফ ইনজুরি',
-      en: 'Frozen shoulder, overhead reaching pain, night ache, and rotator cuff tears',
+      bn: 'কাঁধের ব্যথা, ফ্রোজেন শোল্ডার, হাত তুলতে কষ্ট ও রোটেটর কাফ ইনজুরির কারণ ও পর্যায় মূল্যায়ন করে আমি রোগীর প্রয়োজন অনুযায়ী চিকিৎসা প্রদান করি।',
+      en: 'I assess shoulder pain, frozen shoulder, overhead reaching difficulty, and rotator cuff tears to guide stage-appropriate treatment.',
     },
     imageKey: 'shoulderRehab',
     symptoms: {
       bn: [
         'মাথার ওপর হাত তুলতে বা পোশাক পরতে কাঁধে ব্যথা',
-        'রাতে আক্রান্ত কাঁধের ওপর কাত হয়ে শুলে ঘুম ভেঙে যাওয়া',
-        'হাত নাড়াতে শক্ত ভাব বা শক্তি কমে যাওয়া',
+        'রাতে আক্রান্ত কাঁধের দিকে কাত হয়ে শুলে ঘুম ভেঙে যাওয়া',
+        'হাত দিয়ে জিনিস তুলতে দুর্বলতা বা কাঁধ শক্ত হয়ে আসা',
       ],
       en: [
         'Pain reaching overhead, combing hair, or reaching behind the back',
@@ -78,15 +79,15 @@ const JOINT_REGIONS: JointRegion[] = [
     id: 'spine',
     label: { bn: 'কোমর ও ঘাড় (মেরুদণ্ড)', en: 'Back & Neck Spine' },
     subtitle: {
-      bn: 'ডিস্ক প্রোল্যাপ্স, সায়াটিকা, ঘাড়-কোমর ব্যথা এবং পেশী-স্নায়ুজনিত টান',
-      en: 'Disc irritation, sciatica, cervical posture strain, and nerve-related pain',
+      bn: 'ডিস্ক সমস্যা, সায়াটিকা, ঘাড়-কোমর ব্যথা এবং পেশী বা স্নায়ুর টানের কারণ নির্ণয় করে আমি নিরাপদ চিকিৎসা পরামর্শ দিয়ে থাকি।',
+      en: 'I evaluate mechanical back and neck pain, disc irritation, posture strain, and nerve-related symptoms to guide safe relief.',
     },
     imageKey: 'clinic',
     symptoms: {
       bn: [
-        'কোমর বা ঘাড় শক্ত হওয়া ও নড়াচড়ায় ব্যথা',
-        'ব্যথা কোমর থেকে পায়ে বা ঘাড় থেকে হাতে ছড়িয়ে পড়া',
-        'হাত-পায়ে ঝিনঝিন, অবশ ভাব বা টান অনুভব',
+        'কোমর বা ঘাড় শক্ত হয়ে যাওয়া ও নড়াচড়ায় ব্যথা',
+        'ব্যথা কোমর থেকে পায়ে অথবা ঘাড় থেকে হাতে ছড়িয়ে পড়া',
+        'হাত বা পায়ে ঝিনঝিন, অবশ ভাব বা টান অনুভূত হওয়া',
       ],
       en: [
         'Localized lower back or neck stiffness aggravated by sitting',
@@ -101,15 +102,15 @@ const JOINT_REGIONS: JointRegion[] = [
     id: 'ankle',
     label: { bn: 'গোড়ালি ও পায়ের আঘাত', en: 'Ankle & Foot' },
     subtitle: {
-      bn: 'গোড়ালি মচকানো, বারবার পা উল্টে যাওয়া, হিল ব্যথা এবং স্পোর্টস ইনজুরি',
-      en: 'Ankle sprains, recurrent instability, plantar heel pain, and athletic injuries',
+      bn: 'গোড়ালি মচকানো, বারবার পা উল্টে যাওয়া, পায়ের তলার ব্যথা ও খেলাধুলাজনিত আঘাতের সঠিক পরীক্ষা করে আমি চিকিৎসা ও পুনর্বাসনের নির্দেশনা দিই।',
+      en: 'I assess ankle sprains, recurrent instability, heel pain, and sports injuries and guide targeted balance rehabilitation.',
     },
     imageKey: 'ankleCare',
     symptoms: {
       bn: [
         'পা মচকানোর পর গোড়ালিতে দ্রুত ফোলা ও ব্যথা',
         'অসমতল রাস্তায় হাঁটতে গেলে পা উল্টে যাওয়ার ভয়',
-        'সকালে ঘুম থেকে উঠে পায়ের তলায় প্রথম পদক্ষেপে ব্যথা',
+        'সকালে ঘুম থেকে উঠে প্রথম পা ফেলার সময় গোড়ালিতে তীব্র ব্যথা',
       ],
       en: [
         'Swelling, bruising, and tenderness after rolling an ankle',
@@ -122,22 +123,22 @@ const JOINT_REGIONS: JointRegion[] = [
   },
   {
     id: 'fracture',
-    label: { bn: 'ফ্র্যাকচার ও সাধারণ অর্থোপেডিক', en: 'Fractures & Ligaments' },
+    label: { bn: 'হাড় ভাঙা, লিগামেন্ট ও সাধারণ', en: 'Fractures, Ligaments & General' },
     subtitle: {
-      bn: 'হাড় ভাঙা বা চিড়, প্লাস্টার পরবর্তী যত্ন এবং সকল লিগামেন্ট-জয়েন্টের সমস্যা',
-      en: 'Bone fractures, post-cast stiffness, ligament sprains, and general orthopedic care',
+      bn: 'হাড় ভাঙা বা চিড়, প্লাস্টার-পরবর্তী যত্ন এবং অন্যান্য জয়েন্ট ও লিগামেন্টের সমস্যায় আমি প্রয়োজনে এক্স-রে বা পরীক্ষা করে সঠিক চিকিৎসা পরামর্শ দিই।',
+      en: 'I evaluate bone fractures, post-cast stiffness, ligament sprains, and everyday joint concerns to support proper healing.',
     },
     imageKey: 'sportsKnee',
     symptoms: {
       bn: [
-        'আঘাতের পর অঙ্গ নাড়াতে বা ভর দিতে না পারা',
-        'প্লাস্টার খোলার পর জয়েন্ট শক্ত হয়ে যাওয়া',
-        'হাত-পায়ের আঙুল, কনুই বা কব্জির দীর্ঘমেয়াদি ব্যথা',
+        'আঘাতের পর হাত বা পা নাড়াতে কিংবা ভর দিতে না পারা',
+        'প্লাস্টার খোলার পর জয়েন্ট শক্ত হয়ে থাকা',
+        'আঙুল, কনুই বা কব্জির দীর্ঘমেয়াদি ব্যথা',
       ],
       en: [
         'Acute localized bone pain and swelling following a fall or impact',
         'Joint stiffness requiring physiotherapy after cast removal',
-        'Repetitive strain in wrist, elbow, or peripheral joints',
+        'Repetitive strain in the wrist, elbow, or peripheral joints',
       ],
     },
     treatmentSlugs: [
@@ -150,7 +151,7 @@ const JOINT_REGIONS: JointRegion[] = [
 ];
 
 export function JointExplorer() {
-  const { lang, t, tList } = useLanguage();
+  const { t, tn, tList } = useLanguage();
   const [selectedId, setSelectedId] = useState<JointRegion['id']>('knee');
 
   const activeRegion =
@@ -168,19 +169,13 @@ export function JointExplorer() {
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
-            {lang === 'bn'
-              ? 'সহজ সমস্যা ও চিকিৎসা অনুসন্ধান'
-              : 'Interactive Orthopedic Guide'}
+            {t(translations.jointExplorer.kicker)}
           </p>
           <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
-            {lang === 'bn'
-              ? 'আপনার শরীরের কোন অংশে ব্যথা বা আঘাত?'
-              : 'Where Are You Experiencing Pain or Injury?'}
+            {t(translations.jointExplorer.heading)}
           </h2>
           <p className="mt-2.5 text-sm sm:text-base text-[#172B4D]/80 leading-relaxed">
-            {lang === 'bn'
-              ? 'চিত্রের বিন্দুতে অথবা নিচের বোতামে ক্লিক করে সংশ্লিষ্ট উপসর্গ এবং চিকিৎসা নির্দেশিকা সহজেই দেখে নিন।'
-              : 'Select a joint region on the anatomical map or tabs below to explore symptoms and matching treatment guides.'}
+            {t(translations.jointExplorer.subheading)}
           </p>
         </div>
 
@@ -219,9 +214,7 @@ export function JointExplorer() {
           {/* Anatomical Joint SVG Selector */}
           <div className="lg:col-span-4 rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between text-xs font-medium text-[#172B4D]/60">
-              <span>
-                {lang === 'bn' ? 'অ্যানাটমিক্যাল গাইড' : 'Anatomical Selector'}
-              </span>
+              <span>{t(translations.jointExplorer.diagramHeader)}</span>
               <span className="text-[#1769D2] font-semibold">
                 {t(activeRegion.label)}
               </span>
@@ -231,11 +224,7 @@ export function JointExplorer() {
               viewBox="0 0 240 380"
               className="my-4 h-72 sm:h-80 w-full max-w-[230px]"
               role="img"
-              aria-label={
-                lang === 'bn'
-                  ? 'মানবদেহের জয়েন্ট নির্বাচন চিত্র'
-                  : 'Interactive human musculoskeletal joint diagram'
-              }
+              aria-label={t(translations.jointExplorer.diagramAriaLabel)}
             >
               {/* Subtle clinical grid circles */}
               <circle
@@ -337,9 +326,7 @@ export function JointExplorer() {
             </svg>
 
             <p className="text-center text-xs text-[#172B4D]/65">
-              {lang === 'bn'
-                ? 'যেকোনো জয়েন্ট বিন্দুতে ক্লিক করুন'
-                : 'Tap any joint point to inspect'}
+              {t(translations.jointExplorer.diagramHint)}
             </p>
           </div>
 
@@ -364,7 +351,7 @@ export function JointExplorer() {
                     </p>
 
                     <p className="mt-5 text-xs font-semibold text-[#1769D2]">
-                      {lang === 'bn' ? 'সাধারণ লক্ষণসমূহ' : 'Common Symptoms'}
+                      {t(translations.jointExplorer.commonSymptomsLabel)}
                     </p>
                     <ul className="mt-2.5 space-y-2">
                       {tList(activeRegion.symptoms).map((symptom, idx) => (
@@ -392,9 +379,7 @@ export function JointExplorer() {
                 {/* Matching Treatments Links */}
                 <div className="mt-6 border-t border-[#0B2D5C]/10 pt-5">
                   <p className="text-xs font-semibold text-[#172B4D]/65">
-                    {lang === 'bn'
-                      ? 'এই অংশের চিকিৎসা নির্দেশিকা দেখুন:'
-                      : 'Explore matching condition guides:'}
+                    {t(translations.jointExplorer.matchingGuidesLabel)}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
                     {matchingTreatments.map((treatment) => (
@@ -415,24 +400,14 @@ export function JointExplorer() {
                       className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#0B2D5C]"
                     >
                       <CalendarCheck className="h-4 w-4" />
-                      <span>
-                        {lang === 'bn'
-                          ? 'এই সমস্যার জন্য অ্যাপয়েন্টমেন্ট নিন'
-                          : 'Book Assessment for This Area'}
-                      </span>
+                      <span>{t(translations.jointExplorer.bookAreaCta)}</span>
                     </Link>
 
                     <Link
                       to="/treatments"
                       className="text-xs sm:text-sm font-semibold text-[#1769D2] hover:text-[#0B2D5C]"
                     >
-                      {lang === 'bn' ? (
-                        <>
-                          সকল <span className="font-num">১৪</span>টি চিকিৎসা দেখুন →
-                        </>
-                      ) : (
-                        'View All 14 Treatments →'
-                      )}
+                      {tn(translations.jointExplorer.viewAllLink)}
                     </Link>
                   </div>
                 </div>

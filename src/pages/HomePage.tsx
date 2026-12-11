@@ -12,6 +12,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { treatmentsData } from '../data/treatments';
 import { blogsData } from '../data/blogs';
+import { pageSeo } from '../data/seoMetadata';
 import { SeoHead } from '../components/SeoHead';
 import { DoctorPortrait } from '../components/DoctorPortrait';
 import { ResponsiveImage } from '../components/ResponsiveImage';
@@ -41,8 +42,9 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title={`${t(siteConfig.doctor.name)} | ${t(siteConfig.doctor.specialization)}`}
-        description={t(translations.home.heroSubheading)}
+        title={t(pageSeo.home.title)}
+        description={t(pageSeo.home.description)}
+        keywords={t(pageSeo.home.keywords)}
         path="/"
         includeClinicSchema
       />
@@ -136,14 +138,6 @@ export function HomePage() {
                 <p className="mt-0.5 text-sm text-[#EAF4FF]/80">
                   {t(siteConfig.doctor.specialization)}
                 </p>
-                <div className="mt-3 rounded-xl border border-white/15 bg-white/8 px-4 py-2.5">
-                  <p className="text-sm font-semibold text-white">
-                    {t(siteConfig.doctor.fellowshipHeroHighlight.title)}
-                  </p>
-                  <p className="mt-0.5 text-xs sm:text-sm text-[#EAF4FF]/85">
-                    {t(siteConfig.doctor.fellowshipHeroHighlight.mentor)}
-                  </p>
-                </div>
               </div>
 
               {/* Action Buttons (Even full-width stack on mobile, crisp aligned row on sm+) */}
@@ -160,11 +154,7 @@ export function HomePage() {
                   href="#joint-explorer"
                   className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap"
                 >
-                  <span>
-                    {lang === 'bn'
-                      ? 'জয়েন্ট অনুযায়ী খুঁজুন'
-                      : 'Explore by Joint'}
-                  </span>
+                  <span>{t(translations.home.exploreJointCta)}</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </a>
 
@@ -197,10 +187,7 @@ export function HomePage() {
                   {t(translations.home.addressLabel)}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#0B2D5C]">
-                  {tn({
-                    bn: '১৯/১, র্যাংকিন স্ট্রিট, ওয়ারী, ঢাকা-১২০৩',
-                    en: '19/1, Rankin Street, Wari, Dhaka-1203',
-                  })}
+                  {tn(siteConfig.chamber.addressLine1)}
                 </p>
                 <p className="text-xs text-[#172B4D]/70">
                   {t(siteConfig.chamber.addressLandmark)}
@@ -302,12 +289,6 @@ export function HomePage() {
                 >
                   <span>{t(translations.home.readFullProfile)}</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/treatments"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[#0B2D5C]/20 bg-[#F6F8FB] px-5 py-2.5 text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#EAF4FF]"
-                >
-                  <span>{tn(translations.home.viewAllTreatments)}</span>
                 </Link>
               </div>
             </motion.div>
@@ -417,7 +398,9 @@ export function HomePage() {
                       <TreatmentIcon name={item.iconName} className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-semibold text-[#0B2D5C]/45 tabular-nums">
-                      {item.orderNumber}
+                      {lang === 'bn'
+                        ? item.orderNumber.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])
+                        : item.orderNumber}
                     </span>
                   </div>
 

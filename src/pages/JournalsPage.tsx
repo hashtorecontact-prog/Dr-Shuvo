@@ -5,7 +5,9 @@ import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import type { JournalEntryType } from '../types/content';
-import { SeoHead } from '../components/SeoHead';
+import { pageSeo } from '../data/seoMetadata';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ConferenceGallery } from '../components/ConferenceGallery';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
@@ -20,16 +22,24 @@ export function JournalsPage() {
       ? journalEntries
       : journalEntries.filter((entry) => entry.type === filter);
 
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.journals), path: '/journals' },
+  ];
+
   return (
     <>
       <SeoHead
-        title={t(translations.journals.pageTitle)}
-        description={t(translations.journals.subheading)}
+        title={t(pageSeo.journals.title)}
+        description={t(pageSeo.journals.description)}
+        keywords={t(pageSeo.journals.keywords)}
         path="/journals"
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
               {t(translations.journals.kicker)}

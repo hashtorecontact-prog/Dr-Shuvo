@@ -10,7 +10,10 @@ import { getTreatmentBySlug, treatmentsData } from '../data/treatments';
 import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
-import { SeoHead } from '../components/SeoHead';
+import { getTreatmentSeo, pageSeo } from '../data/seoMetadata';
+import { mediaAssets } from '../data/media';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ResponsiveImage } from '../components/ResponsiveImage';
 import { TreatmentIcon } from '../components/TreatmentIcon';
 import { AppointmentBanner } from '../components/AppointmentBanner';
@@ -22,20 +25,28 @@ export function TreatmentDetailPage() {
 
   if (!treatment) {
     return (
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-[800px] px-4 text-center">
-          <h1 className="text-2xl font-bold text-[#0B2D5C]">
-            {lang === 'bn' ? 'চিকিৎসা তথ্য পাওয়া যায়নি' : 'Treatment Guide Not Found'}
-          </h1>
-          <Link
-            to="/treatments"
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t(translations.treatments.backToDirectory)}</span>
-          </Link>
-        </div>
-      </section>
+      <>
+        <SeoHead
+          title={t(pageSeo.notFound.title)}
+          description={t(pageSeo.notFound.description)}
+          path={`/treatments/${slug || ''}`}
+          noindex
+        />
+        <section className="py-20 bg-white">
+          <div className="mx-auto max-w-[800px] px-4 text-center">
+            <h1 className="text-2xl font-bold text-[#0B2D5C]">
+              {t(translations.treatments.notFoundTitle)}
+            </h1>
+            <Link
+              to="/treatments"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{t(translations.treatments.backToDirectory)}</span>
+            </Link>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -43,17 +54,33 @@ export function TreatmentDetailPage() {
   const nextTreatment =
     treatmentsData[(currentIdx + 1) % treatmentsData.length];
 
+  const seo = getTreatmentSeo(treatment, lang);
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.treatments), path: '/treatments' },
+    { name: t(treatment.title), path: `/treatments/${treatment.slug}` },
+  ];
+
   return (
     <>
       <SeoHead
-        title={`${t(treatment.title)} | ${t(siteConfig.doctor.name)}`}
-        description={t(treatment.shortSummary)}
+        title={seo.title}
+        description={seo.description}
+        keywords={seo.keywords}
         path={`/treatments/${treatment.slug}`}
+        imagePath={mediaAssets[treatment.imageKey]}
+        imageAlt={`${t(treatment.title)} — ${t(siteConfig.chamber.name)}`}
+        breadcrumbs={breadcrumbs}
+        medicalCondition={{
+          name: t(treatment.title),
+          description: t(treatment.shortSummary),
+        }}
       />
 
       {/* Breadcrumb & Hero Header */}
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-10 sm:py-14">
         <div className="mx-auto max-w-[1000px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <Link
             to="/treatments"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#1769D2] hover:text-[#0B2D5C] transition-colors"
@@ -69,7 +96,9 @@ export function TreatmentDetailPage() {
                   <TreatmentIcon name={treatment.iconName} className="h-5 w-5" />
                 </div>
                 <span className="text-xs font-semibold text-[#0B2D5C]/55 tabular-nums">
-                  {treatment.orderNumber} / 14
+                  {lang === 'bn'
+                    ? `${treatment.orderNumber.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])} / ১৪`
+                    : `${treatment.orderNumber} / 14`}
                 </span>
               </div>
 
@@ -107,7 +136,7 @@ export function TreatmentDetailPage() {
               <div className="overflow-hidden rounded-2xl border border-[#0B2D5C]/10 aspect-[4/3] bg-[#F6F8FB]">
                 <ResponsiveImage
                   imageKey={treatment.imageKey}
-                  alt={t(treatment.title)}
+                  alt={`${t(treatment.title)} — ${t(siteConfig.chamber.name)}`}
                   priority
                 />
               </div>

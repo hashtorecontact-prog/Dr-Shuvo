@@ -6,7 +6,9 @@ import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import type { BlogCategoryId } from '../types/content';
-import { SeoHead } from '../components/SeoHead';
+import { pageSeo } from '../data/seoMetadata';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ResponsiveImage } from '../components/ResponsiveImage';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
@@ -27,16 +29,24 @@ export function BlogsPage() {
     return blogsData.filter((post) => post.category === category);
   }, [category]);
 
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.blogs), path: '/blogs' },
+  ];
+
   return (
     <>
       <SeoHead
-        title={t(translations.blogs.pageTitle)}
-        description={t(translations.blogs.subheading)}
+        title={t(pageSeo.blogs.title)}
+        description={t(pageSeo.blogs.description)}
+        keywords={t(pageSeo.blogs.keywords)}
         path="/blogs"
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
               {t(translations.blogs.kicker)}

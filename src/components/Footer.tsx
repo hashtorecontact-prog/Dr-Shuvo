@@ -44,11 +44,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                 >
-                  <span>
-                    {lang === 'bn'
-                      ? 'ফেসবুক পেজ: ডা. আশিকুর রহমান শুভ'
-                      : 'Facebook: Dr. Ashikur Rahman Shuvo'}
-                  </span>
+                  <span>{t(translations.footer.facebookLabel)}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

@@ -11,7 +11,9 @@ import {
 import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
-import { SeoHead } from '../components/SeoHead';
+import { pageSeo } from '../data/seoMetadata';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 
 interface FormValues {
   name: string;
@@ -125,18 +127,26 @@ export function ContactPage() {
     setStatus('idle');
   };
 
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.contact), path: '/contact' },
+  ];
+
   return (
     <>
       <SeoHead
-        title={t(translations.contact.pageTitle)}
-        description={t(translations.contact.subheading)}
+        title={t(pageSeo.contact.title)}
+        description={t(pageSeo.contact.description)}
+        keywords={t(pageSeo.contact.keywords)}
         path="/contact"
         includeClinicSchema
+        breadcrumbs={breadcrumbs}
       />
 
       {/* Page Header */}
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
               {t(translations.contact.kicker)}
@@ -184,11 +194,7 @@ export function ContactPage() {
                       rel="noopener noreferrer"
                       className="flex min-h-[48px] items-center justify-between rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
                     >
-                      <span>
-                        {lang === 'bn'
-                          ? 'ফেসবুক পেজে যুক্ত থাকুন'
-                          : 'Follow on Facebook'}
-                      </span>
+                      <span>{t(translations.contact.facebookCta)}</span>
                       <ExternalLink className="h-4 w-4 shrink-0" />
                     </a>
                   )}

@@ -13,7 +13,9 @@ import { motion } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
-import { SeoHead } from '../components/SeoHead';
+import { pageSeo } from '../data/seoMetadata';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { DoctorPortrait } from '../components/DoctorPortrait';
 import { ConferenceGallery } from '../components/ConferenceGallery';
 import { AppointmentBanner } from '../components/AppointmentBanner';
@@ -21,17 +23,25 @@ import { AppointmentBanner } from '../components/AppointmentBanner';
 export function AboutPage() {
   const { lang, t, tn, formatNum, tList } = useLanguage();
 
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.about), path: '/about' },
+  ];
+
   return (
     <>
       <SeoHead
-        title={t(translations.about.pageTitle)}
-        description={t(translations.about.bioLead)}
+        title={t(pageSeo.about.title)}
+        description={t(pageSeo.about.description)}
+        keywords={t(pageSeo.about.keywords)}
         path="/about"
         includeClinicSchema
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             {/* Profile Badge Image Column (With Name & Designation) */}
             <motion.div

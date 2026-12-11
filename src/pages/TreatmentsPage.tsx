@@ -12,7 +12,9 @@ import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import type { TreatmentGroupId } from '../types/content';
-import { SeoHead } from '../components/SeoHead';
+import { pageSeo } from '../data/seoMetadata';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { TreatmentIcon } from '../components/TreatmentIcon';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
@@ -54,17 +56,25 @@ export function TreatmentsPage() {
     });
   }, [activeGroup, searchQuery]);
 
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.treatments), path: '/treatments' },
+  ];
+
   return (
     <>
       <SeoHead
-        title={t(translations.treatments.pageTitle)}
-        description={t(translations.treatments.subheading)}
+        title={t(pageSeo.treatments.title)}
+        description={t(pageSeo.treatments.description)}
+        keywords={t(pageSeo.treatments.keywords)}
         path="/treatments"
+        breadcrumbs={breadcrumbs}
       />
 
       {/* Page Header */}
       <section className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-12 sm:py-16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+          <Breadcrumb items={breadcrumbs} />
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
               {t(translations.treatments.kicker)}
@@ -127,7 +137,9 @@ export function TreatmentsPage() {
                         <TreatmentIcon name={item.iconName} className="h-5 w-5" />
                       </div>
                       <span className="text-xs font-semibold text-[#0B2D5C]/45 tabular-nums">
-                        {item.orderNumber}
+                        {lang === 'bn'
+                          ? item.orderNumber.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])
+                          : item.orderNumber}
                       </span>
                     </div>
 
@@ -294,9 +306,7 @@ export function TreatmentsPage() {
                   className="inline-flex min-h-[42px] items-center gap-2 text-sm font-semibold text-[#1769D2] hover:text-[#0B2D5C] transition-colors"
                 >
                   <span>
-                    {lang === 'bn'
-                      ? 'ডাক্তারের সকল প্রশিক্ষণ ও যোগ্যতা দেখুন'
-                      : 'View Full Training & Credentials'}
+                    {t(translations.treatments.arthroscopySection.viewTrainingLink)}
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>

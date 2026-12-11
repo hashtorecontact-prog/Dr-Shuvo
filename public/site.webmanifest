@@ -1,0 +1,21 @@
+{
+  "name": "Ashik Orthopedic, Sports Injury & Pain Clinic",
+  "short_name": "Ashik Ortho",
+  "description": "Orthopedic, Sports Injury & Pain Management care by Dr. Md. Ashikur Rahman Shuvo in Wari, Dhaka, Bangladesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2D5C",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

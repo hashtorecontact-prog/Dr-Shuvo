@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Stethoscope } from 'lucide-react';
-import { mediaAssets, type MediaAssetKey } from '../data/media';
+import {
+  mediaAssets,
+  mediaDimensions,
+  mediaWebpAssets,
+  type MediaAssetKey,
+} from '../data/media';
 
 interface ResponsiveImageProps {
   imageKey: MediaAssetKey;
@@ -17,6 +22,8 @@ export function ResponsiveImage({
 }: ResponsiveImageProps) {
   const [failed, setFailed] = useState(false);
   const src = mediaAssets[imageKey];
+  const webpSrc = mediaWebpAssets[imageKey];
+  const dims = mediaDimensions[imageKey];
 
   if (failed || !src) {
     return (
@@ -30,14 +37,20 @@ export function ResponsiveImage({
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <picture className="block h-full w-full">
+      {webpSrc && <source type="image/webp" srcSet={webpSrc} />}
+      <img
+        src={src}
+        alt={alt}
+        width={dims.width}
+        height={dims.height}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className={className}
+      />
+    </picture>
   );
 }

@@ -5,7 +5,10 @@ import { blogsData, getBlogBySlug } from '../data/blogs';
 import { siteConfig } from '../config/siteConfig';
 import { translations } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
-import { SeoHead } from '../components/SeoHead';
+import { getBlogSeo, pageSeo } from '../data/seoMetadata';
+import { mediaAssets } from '../data/media';
+import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
+import { Breadcrumb } from '../components/Breadcrumb';
 import { ResponsiveImage } from '../components/ResponsiveImage';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
@@ -18,20 +21,28 @@ export function BlogDetailPage() {
 
   if (!post) {
     return (
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-[800px] px-4 text-center">
-          <h1 className="text-2xl font-bold text-[#0B2D5C]">
-            {lang === 'bn' ? 'প্রবন্ধটি পাওয়া যায়নি' : 'Article Not Found'}
-          </h1>
-          <Link
-            to="/blogs"
-            className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2.5 text-sm font-semibold text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{t(translations.blogs.backToBlogs)}</span>
-          </Link>
-        </div>
-      </section>
+      <>
+        <SeoHead
+          title={t(pageSeo.notFound.title)}
+          description={t(pageSeo.notFound.description)}
+          path={`/blogs/${slug || ''}`}
+          noindex
+        />
+        <section className="py-20 bg-white">
+          <div className="mx-auto max-w-[800px] px-4 text-center">
+            <h1 className="text-2xl font-bold text-[#0B2D5C]">
+              {t(translations.blogs.notFoundTitle)}
+            </h1>
+            <Link
+              to="/blogs"
+              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2.5 text-sm font-semibold text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{t(translations.blogs.backToBlogs)}</span>
+            </Link>
+          </div>
+        </section>
+      </>
     );
   }
 
@@ -58,19 +69,37 @@ export function BlogDetailPage() {
     }
   };
 
+  const seo = getBlogSeo(post, lang);
+  const breadcrumbs: BreadcrumbItem[] = [
+    { name: t(translations.nav.home), path: '/' },
+    { name: t(translations.nav.blogs), path: '/blogs' },
+    { name: t(post.title), path: `/blogs/${post.slug}` },
+  ];
+
   return (
     <>
       <SeoHead
-        title={`${t(post.title)} | ${t(siteConfig.doctor.name)}`}
-        description={t(post.excerpt)}
+        title={seo.title}
+        description={seo.description}
+        keywords={seo.keywords}
         path={`/blogs/${post.slug}`}
         type="article"
+        imagePath={mediaAssets[post.imageKey]}
+        imageAlt={t(post.imageAlt)}
+        breadcrumbs={breadcrumbs}
+        article={{
+          headline: t(post.title),
+          description: t(post.excerpt),
+          datePublished: post.publishedDate,
+          image: mediaAssets[post.imageKey],
+        }}
       />
 
       <article className="bg-white">
         {/* Article Header */}
         <header className="bg-gradient-to-b from-[#EAF4FF]/70 to-white py-10 sm:py-14">
           <div className="mx-auto max-w-[860px] px-4 sm:px-6 lg:px-8">
+            <Breadcrumb items={breadcrumbs} />
             <Link
               to="/blogs"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#1769D2] hover:text-[#0B2D5C]"

@@ -49,6 +49,11 @@ export interface SiteConfig {
   };
   socialLinks: {
     facebook: string;
+    googleBusinessProfile?: string;
+  };
+  seo: {
+    googleSiteVerification: string;
+    gaMeasurementId: string;
   };
 }
 
@@ -60,11 +65,11 @@ export const siteConfig: SiteConfig = {
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
   doctor: {
     name: {
-      bn: 'ডা. মো. আশিকুর রহমান শুভ',
+      bn: 'ডাঃ মোঃ আশিকুর রহমান শুভ',
       en: 'Dr. Md. Ashikur Rahman Shuvo',
     },
     shortBrand: {
-      bn: 'ডা. আশিকুর রহমান শুভ',
+      bn: 'ডাঃ আশিকুর রহমান শুভ',
       en: 'Dr. Ashikur Rahman Shuvo',
     },
     specialization: {
@@ -77,7 +82,7 @@ export const siteConfig: SiteConfig = {
         en: 'Fellowship in Arthroscopy Surgery',
       },
       mentor: {
-        bn: 'অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে',
+        bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে',
         en: 'Under the guidance of Professor Dr. Amit Joshi',
       },
     },
@@ -89,7 +94,7 @@ export const siteConfig: SiteConfig = {
           en: 'Fellowship in Arthroscopy Surgery',
         },
         detail: {
-          bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশী-এর তত্ত্বাবধানে।',
+          bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে।',
           en: 'Under the guidance of Professor Dr. Amit Joshi, Renowned Arthroscopy Surgeon.',
         },
         category: {
@@ -104,7 +109,7 @@ export const siteConfig: SiteConfig = {
           en: '6 Months Hands-on Arthroscopic Training',
         },
         detail: {
-          bn: 'এনআইটিওআর, ২০২৫।',
+          bn: 'এনআইটিওআর (NITOR), ২০২৫।',
           en: 'NITOR, 2025.',
         },
         year: {
@@ -119,7 +124,7 @@ export const siteConfig: SiteConfig = {
       {
         id: 'msk-usg-fellowship',
         title: {
-          bn: 'পেইন মেডিসিনে মাস্কুলোস্কেলেটাল আল্ট্রাসাউন্ড (USG) ফেলোশিপ',
+          bn: 'পেইন মেডিসিনে মাস্কুলোস্কেলেটাল ইউএসজি (USG) ফেলোশিপ',
           en: 'Fellowship in Musculoskeletal USG in Pain Medicine',
         },
         detail: {
@@ -162,7 +167,7 @@ export const siteConfig: SiteConfig = {
           en: 'MS in Orthopedic Surgery',
         },
         institution: {
-          bn: 'বিএসএমএমইউ, ঢাকা, ২০২২।',
+          bn: 'বিএসএমএমইউ (BSMMU), ঢাকা, ২০২২।',
           en: 'BSMMU, Dhaka, 2022.',
         },
         year: {
@@ -172,7 +177,7 @@ export const siteConfig: SiteConfig = {
       },
       {
         degree: {
-          bn: 'এমবিবিএস',
+          bn: 'এমবিবিএস (MBBS)',
           en: 'MBBS',
         },
         institution: {
@@ -186,12 +191,12 @@ export const siteConfig: SiteConfig = {
       },
     ],
     experiencePlaceholder: {
-      bn: 'আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিক (ওয়ারী, ঢাকা)-এ নিয়মিত ক্লিনিক্যাল পরামর্শ প্রদান করছেন।',
-      en: 'Providing regular clinical consultations at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka.',
+      bn: 'বর্তমানে আমি ঢাকার ওয়ারীতে অবস্থিত আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিকে নিয়মিত রোগী দেখি এবং অর্থোপেডিক, স্পোর্টস ইনজুরি ও ব্যথা ব্যবস্থাপনা বিষয়ে বিশেষজ্ঞ পরামর্শ প্রদান করি।',
+      en: 'I currently consult regularly with patients at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka, providing specialist evaluation and care.',
     },
     affiliationsPlaceholder: {
-      bn: 'অতিরিক্ত হাসপাতাল সংযুক্তি ও পেশাগত সদস্যপদের তথ্য যাচাই সাপেক্ষে এখানে হালনাগাদযোগ্য।',
-      en: 'Additional hospital affiliations and society memberships are updated here only upon verification.',
+      bn: 'আমার হাসপাতাল সংযুক্তি ও অন্যান্য পেশাগত সদস্যপদের তথ্য যাচাই সাপেক্ষে এখানে যুক্ত করা হবে।',
+      en: 'My verified hospital affiliations and professional memberships will be updated here once confirmed.',
     },
   },
   chamber: {
@@ -200,8 +205,8 @@ export const siteConfig: SiteConfig = {
       en: 'Ashik Orthopedic, Sports Injury & Pain Clinic',
     },
     addressLine1: {
-      bn: '১৯/১, র‍্যাংকিন স্ট্রিট, ওয়ারী, ঢাকা-১২০৩, বাংলাদেশ',
-      en: '19/1, Rankin Street, Wari, Dhaka-1203, Bangladesh',
+      bn: '১৯/১, র‍্যাংকিন স্ট্রিট, ওয়ারী, ঢাকা-১২০৩',
+      en: '19/1, Rankin Street, Wari, Dhaka-1203',
     },
     addressLandmark: {
       bn: '(ওয়ারী পোস্ট অফিসের উত্তর পাশে)',
@@ -212,7 +217,7 @@ export const siteConfig: SiteConfig = {
       en: 'Saturday, Monday, Wednesday & Thursday',
     },
     visitingHours: {
-      bn: 'সন্ধ্যা ৬:০০টা – রাত ১০:০০টা',
+      bn: 'সন্ধ্যা ৬টা – রাত ১০টা',
       en: '6:00 PM – 10:00 PM',
     },
     phones: [
@@ -235,5 +240,10 @@ export const siteConfig: SiteConfig = {
   },
   socialLinks: {
     facebook: 'https://www.facebook.com/dr.ashiqur.shuvo',
+    googleBusinessProfile: import.meta.env.VITE_GOOGLE_BUSINESS_PROFILE_URL || '',
+  },
+  seo: {
+    googleSiteVerification: import.meta.env.VITE_GSC_VERIFICATION || '',
+    gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID || '',
   },
 };
