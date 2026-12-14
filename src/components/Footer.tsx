@@ -82,9 +82,14 @@ export function Footer() {
                   <p className="font-semibold text-white">
                     {t(siteConfig.chamber.name)}
                   </p>
-                  <p className="mt-0.5 text-white/80">
+                  <a
+                    href={siteConfig.chamber.googleMapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 block text-white/80 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  >
                     {tn(siteConfig.chamber.addressLine1)}
-                  </p>
+                  </a>
                   <p className="text-white/70">
                     {t(siteConfig.chamber.addressLandmark)}
                   </p>
@@ -119,12 +124,28 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <span className="font-num">{currentYear}</span>{' '}
-            {t(siteConfig.chamber.name)}. {t(translations.footer.copyright)}
-          </p>
-          <p>{t(siteConfig.doctor.name)}</p>
+        <div className="mt-12 border-t border-white/15 pt-6 text-xs text-white/70">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © <span className="font-num">{currentYear}</span>{' '}
+              {t(siteConfig.chamber.name)}. {t(translations.footer.copyright)}
+            </p>
+            <p>{t(siteConfig.doctor.name)}</p>
+          </div>
+
+          <div className="mt-5 border-t border-white/10 pt-4 text-center">
+            <p lang="en" className="text-xs tracking-wide text-white/60">
+              Designed &amp; Developed by{' '}
+              <a
+                href={siteConfig.developerCredit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#EAF4FF]/85 underline-offset-4 transition-colors duration-200 hover:text-white hover:underline"
+              >
+                {siteConfig.developerCredit.name}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

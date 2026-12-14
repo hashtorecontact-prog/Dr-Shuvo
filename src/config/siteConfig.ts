@@ -1,10 +1,32 @@
-import type { BilingualText } from '../types/content';
+import type { BilingualList, BilingualText } from '../types/content';
 import { mediaAssets } from '../data/media';
 
 export interface PhoneContact {
   display: string;
   displayBn: string;
   tel: string;
+}
+
+export interface ExperienceTimelineEntry {
+  id: string;
+  period: BilingualText;
+  role: BilingualText;
+  institution: BilingualText;
+  responsibilities?: BilingualList;
+}
+
+export interface QualificationEntry {
+  degree: BilingualText;
+  institution: BilingualText;
+  year: BilingualText;
+}
+
+export interface TrainingCertificationEntry {
+  id: string;
+  title: BilingualText;
+  detail: BilingualText;
+  year: BilingualText;
+  category: BilingualText;
 }
 
 export interface SiteConfig {
@@ -16,23 +38,12 @@ export interface SiteConfig {
     name: BilingualText;
     shortBrand: BilingualText;
     specialization: BilingualText;
-    qualifications: Array<{
-      degree: BilingualText;
-      institution: BilingualText;
-      year?: BilingualText;
-      isPlaceholder?: boolean;
-    }>;
-    professionalTraining: Array<{
-      id: string;
-      title: BilingualText;
-      detail: BilingualText;
-      year?: BilingualText;
-      category: BilingualText;
-    }>;
-    fellowshipHeroHighlight: {
-      title: BilingualText;
-      mentor: BilingualText;
-    };
+    currentDesignation: BilingualText;
+    currentInstitution: BilingualText;
+    qualifications: QualificationEntry[];
+    experienceTimeline: ExperienceTimelineEntry[];
+    professionalTraining: TrainingCertificationEntry[];
+    foundationalTrainingNote: BilingualText;
     experiencePlaceholder: BilingualText;
     affiliationsPlaceholder: BilingualText;
   };
@@ -55,6 +66,10 @@ export interface SiteConfig {
     googleSiteVerification: string;
     gaMeasurementId: string;
   };
+  developerCredit: {
+    name: string;
+    url: string;
+  };
 }
 
 export const siteConfig: SiteConfig = {
@@ -65,52 +80,35 @@ export const siteConfig: SiteConfig = {
   contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
   doctor: {
     name: {
-      bn: 'ডাঃ মোঃ আশিকুর রহমান শুভ',
-      en: 'Dr. Md. Ashikur Rahman Shuvo',
+      bn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Dr. Md. Ashiqur Rahman Shuvo',
     },
     shortBrand: {
-      bn: 'ডাঃ আশিকুর রহমান শুভ',
-      en: 'Dr. Ashikur Rahman Shuvo',
+      bn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Dr. Md. Ashiqur Rahman Shuvo',
     },
     specialization: {
-      bn: 'অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ম্যানেজমেন্ট বিশেষজ্ঞ',
-      en: 'Orthopedic, Sports Injury & Pain Management Specialist',
+      bn: 'অর্থোপেডিক সার্জন | আর্থ্রোস্কোপি ও স্পোর্টস ইনজুরি বিশেষজ্ঞ',
+      en: 'Orthopedic Surgeon | Arthroscopy & Sports Injury Specialist',
     },
-    fellowshipHeroHighlight: {
-      title: {
-        bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ',
-        en: 'Fellowship in Arthroscopy Surgery',
-      },
-      mentor: {
-        bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে',
-        en: 'Under the guidance of Professor Dr. Amit Joshi',
-      },
+    currentDesignation: {
+      bn: 'রেজিস্ট্রার, অর্থোপেডিক ও ট্রমা (Registrar of Orthopaedic and Trauma)',
+      en: 'Registrar of Orthopaedic and Trauma',
+    },
+    currentInstitution: {
+      bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা, বাংলাদেশ',
+      en: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Dhaka, Bangladesh',
     },
     professionalTraining: [
       {
-        id: 'arthroscopy-fellowship',
-        title: {
-          bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ',
-          en: 'Fellowship in Arthroscopy Surgery',
-        },
-        detail: {
-          bn: 'বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে।',
-          en: 'Under the guidance of Professor Dr. Amit Joshi, Renowned Arthroscopy Surgeon.',
-        },
-        category: {
-          bn: 'ফেলোশিপ',
-          en: 'Fellowship',
-        },
-      },
-      {
         id: 'nitor-arthroscopy-training',
         title: {
-          bn: '৬ মাসব্যাপী হাতে-কলমে আর্থ্রোস্কোপিক প্রশিক্ষণ',
-          en: '6 Months Hands-on Arthroscopic Training',
+          bn: '৬ মাসব্যাপী হাতে-কলমে আর্থ্রোস্কোপিক প্রশিক্ষণ (Six Months Hands-on Arthroscopic Training)',
+          en: 'Six Months Hands-on Arthroscopic Training at NITOR',
         },
         detail: {
-          bn: 'এনআইটিওআর (NITOR), ২০২৫।',
-          en: 'NITOR, 2025.',
+          bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা, ২০২৫।',
+          en: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Dhaka, 2025.',
         },
         year: {
           bn: '২০২৫',
@@ -124,7 +122,7 @@ export const siteConfig: SiteConfig = {
       {
         id: 'msk-usg-fellowship',
         title: {
-          bn: 'পেইন মেডিসিনে মাস্কুলোস্কেলেটাল ইউএসজি (USG) ফেলোশিপ',
+          bn: 'ফেলোশিপ ইন মাস্কুলোস্কেলেটাল ইউএসজি ইন পেইন মেডিসিন (Musculoskeletal USG)',
           en: 'Fellowship in Musculoskeletal USG in Pain Medicine',
         },
         detail: {
@@ -155,11 +153,15 @@ export const siteConfig: SiteConfig = {
           en: '2024',
         },
         category: {
-          bn: 'আন্তর্জাতিক প্রশিক্ষণ',
+          bn: 'আন্তর্জাতিক কোর্স',
           en: 'International Course',
         },
       },
     ],
+    foundationalTrainingNote: {
+      bn: 'এছাড়াও প্রারম্ভিক ক্লিনিক্যাল দক্ষতা অর্জনের অংশ হিসেবে তিনি পূর্বতন বিএমইউ (বর্তমানে বাংলাদেশ মেডিকেল বিশ্ববিদ্যালয়) থেকে ছয় মাসের সার্জারি প্রশিক্ষণ সম্পন্ন করেছেন।',
+      en: 'Earlier in his clinical training, he also completed six months of general surgery training at the former BMU (now Bangladesh Medical University).',
+    },
     qualifications: [
       {
         degree: {
@@ -167,8 +169,8 @@ export const siteConfig: SiteConfig = {
           en: 'MS in Orthopedic Surgery',
         },
         institution: {
-          bn: 'বিএসএমএমইউ (BSMMU), ঢাকা, ২০২২।',
-          en: 'BSMMU, Dhaka, 2022.',
+          bn: 'বাংলাদেশ মেডিকেল বিশ্ববিদ্যালয় (পূর্বতন BSMMU), ঢাকা, বাংলাদেশ।',
+          en: 'Bangladesh Medical University (formerly BSMMU), Dhaka, Bangladesh.',
         },
         year: {
           bn: '২০২২',
@@ -181,22 +183,150 @@ export const siteConfig: SiteConfig = {
           en: 'MBBS',
         },
         institution: {
-          bn: 'ঢাকা ন্যাশনাল মেডিকেল কলেজ, ২০১০।',
-          en: 'Dhaka National Medical College, 2010.',
+          bn: 'ঢাকা ন্যাশনাল মেডিকেল কলেজ, ঢাকা, বাংলাদেশ।',
+          en: 'Dhaka National Medical College, Dhaka, Bangladesh.',
         },
         year: {
           bn: '২০১০',
           en: '2010',
         },
       },
+      {
+        degree: {
+          bn: 'এইচএসসি – বিজ্ঞান (HSC – Science)',
+          en: 'HSC – Science',
+        },
+        institution: {
+          bn: 'ঢাকা সিটি কলেজ, ঢাকা, বাংলাদেশ।',
+          en: 'Dhaka City College, Dhaka, Bangladesh.',
+        },
+        year: {
+          bn: '২০০৪',
+          en: '2004',
+        },
+      },
+      {
+        degree: {
+          bn: 'এসএসসি – বিজ্ঞান (SSC – Science)',
+          en: 'SSC – Science',
+        },
+        institution: {
+          bn: 'আইডিয়াল স্কুল অ্যান্ড কলেজ, ঢাকা, বাংলাদেশ।',
+          en: 'Ideal School and College, Dhaka, Bangladesh.',
+        },
+        year: {
+          bn: '২০০২',
+          en: '2002',
+        },
+      },
+    ],
+    experienceTimeline: [
+      {
+        id: 'nitor-registrar',
+        period: {
+          bn: 'ডিসেম্বর ২০২৪ – বর্তমান',
+          en: 'December 2024 – Present',
+        },
+        role: {
+          bn: 'রেজিস্ট্রার, অর্থোপেডিক ও ট্রমা (Registrar of Orthopaedic and Trauma)',
+          en: 'Registrar of Orthopaedic and Trauma',
+        },
+        institution: {
+          bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা, বাংলাদেশ।',
+          en: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Dhaka, Bangladesh.',
+        },
+        responsibilities: {
+          bn: [
+            'প্রতিদিন নিয়মিত ওয়ার্ড রাউন্ড পরিচালনা করা',
+            'অর্থোপেডিক ও ট্রমা-সম্পর্কিত রোগ ও আঘাত নির্ণয় করা',
+            'রোগীদের পরীক্ষা-নিরীক্ষার ফলাফল ও চিকিৎসার অগ্রগতি মূল্যায়ন করা',
+            'রোগীর ক্লিনিক্যাল প্রয়োজন অনুযায়ী চিকিৎসা পরিকল্পনা হালনাগাদ করা',
+            'Lead Surgeon হিসেবে ছোট ও বড় অর্থোপেডিক এবং ট্রমা সার্জারি সম্পন্ন করা',
+            'শত শত অতিরিক্ত অর্থোপেডিক ও ট্রমা সার্জারিতে সহকারী সার্জন হিসেবে অংশগ্রহণ করা',
+          ],
+          en: [
+            'Conducting daily ward rounds.',
+            'Diagnosing orthopedic and trauma-related conditions.',
+            'Assessing investigation results and patient progress.',
+            'Updating treatment plans according to clinical requirements.',
+            'Performing minor and major orthopedic and trauma surgeries as Lead Surgeon.',
+            'Assisting in hundreds of additional surgeries.',
+          ],
+        },
+      },
+      {
+        id: 'nitor-emo',
+        period: {
+          bn: 'এপ্রিল ২০২২ – নভেম্বর ২০২৪',
+          en: 'April 2022 – November 2024',
+        },
+        role: {
+          bn: 'ইমার্জেন্সি মেডিকেল অফিসার (Emergency Medical Officer)',
+          en: 'Emergency Medical Officer',
+        },
+        institution: {
+          bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা, বাংলাদেশ।',
+          en: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Dhaka, Bangladesh.',
+        },
+        responsibilities: {
+          bn: [
+            'ট্রমা টিমের সদস্য হিসেবে Open এবং Closed Fracture-এর রোগীদের চিকিৎসা ব্যবস্থাপনা',
+            'Open Fracture রোগীদের জরুরি ও প্রয়োজনীয় সার্জিক্যাল ব্যবস্থাপনায় অংশগ্রহণ',
+            'বহুবিধ আঘাতপ্রাপ্ত Polytrauma রোগীদের চিকিৎসা ও জরুরি ব্যবস্থাপনা',
+          ],
+          en: [
+            'Managing open and closed fracture patients as part of the trauma team.',
+            'Participating in the surgical management of open fractures.',
+            'Managing polytrauma patients.',
+          ],
+        },
+      },
+      {
+        id: 'nitor-resident',
+        period: {
+          bn: 'মার্চ ২০১৬ – মার্চ ২০২২',
+          en: 'March 2016 – March 2022',
+        },
+        role: {
+          bn: 'রেসিডেন্ট স্টুডেন্ট – অর্থোপেডিক সার্জারি (Resident Student – Orthopedic Surgery)',
+          en: 'Resident Student – Orthopedic Surgery',
+        },
+        institution: {
+          bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা, বাংলাদেশ।',
+          en: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR), Dhaka, Bangladesh.',
+        },
+        responsibilities: {
+          bn: [
+            'অর্থোপেডিক সার্জারির নির্ধারিত একাডেমিক ও ক্লিনিক্যাল প্রশিক্ষণ কার্যক্রম সম্পন্ন করা',
+          ],
+          en: [
+            'Completing required academic and clinical activities in orthopedic surgery.',
+          ],
+        },
+      },
+      {
+        id: 'munshiganj-mo',
+        period: {
+          bn: 'অক্টোবর ২০১৩ – ফেব্রুয়ারি ২০১৬',
+          en: 'October 2013 – February 2016',
+        },
+        role: {
+          bn: 'মেডিকেল অফিসার (Medical Officer)',
+          en: 'Medical Officer',
+        },
+        institution: {
+          bn: 'উপজেলা স্বাস্থ্য কমপ্লেক্স, মুন্সীগঞ্জ, বাংলাদেশ।',
+          en: 'Upazila Health Complex, Munshiganj, Bangladesh.',
+        },
+      },
     ],
     experiencePlaceholder: {
-      bn: 'বর্তমানে আমি ঢাকার ওয়ারীতে অবস্থিত আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিকে নিয়মিত রোগী দেখি এবং অর্থোপেডিক, স্পোর্টস ইনজুরি ও ব্যথা ব্যবস্থাপনা বিষয়ে বিশেষজ্ঞ পরামর্শ প্রদান করি।',
-      en: 'I currently consult regularly with patients at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka, providing specialist evaluation and care.',
+      bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠানে (নিটোর) Registrar of Orthopaedic and Trauma হিসেবে দায়িত্ব পালনের পাশাপাশি আমি ঢাকার ওয়ারীতে অবস্থিত আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিকে নিয়মিত রোগী দেখি।',
+      en: 'Alongside serving as Registrar of Orthopaedic and Trauma at NITOR, Dhaka, I consult regularly at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka.',
     },
     affiliationsPlaceholder: {
-      bn: 'আমার হাসপাতাল সংযুক্তি ও অন্যান্য পেশাগত সদস্যপদের তথ্য যাচাই সাপেক্ষে এখানে যুক্ত করা হবে।',
-      en: 'My verified hospital affiliations and professional memberships will be updated here once confirmed.',
+      bn: 'কর্মস্থল: জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা এবং ব্যক্তিগত চেম্বার: ১৯/১, র‍্যাংকিন স্ট্রিট, ওয়ারী, ঢাকা-১২০৩।',
+      en: 'Hospital Appointment: NITOR, Dhaka, Bangladesh · Private Chamber: 19/1, Rankin Street, Wari, Dhaka-1203.',
     },
   },
   chamber: {
@@ -232,11 +362,10 @@ export const siteConfig: SiteConfig = {
         tel: 'tel:+8801837284926',
       },
     ],
-    googleMapsQuery: '19/1 Rankin Street, Wari, Dhaka 1203, Bangladesh',
-    googleMapsDirectionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=19%2F1+Rankin+Street+Wari+Dhaka+1203+Bangladesh',
+    googleMapsQuery: 'Ashik Orthopaedic Trauma Care, 19/1 Rankin Street, Wari, Dhaka 1203, Bangladesh',
+    googleMapsDirectionsUrl: 'https://maps.app.goo.gl/dakzQcB9whWzXoCf6',
     googleMapsEmbedUrl:
-      'https://maps.google.com/maps?q=19%2F1%20Rankin%20Street%2C%20Wari%2C%20Dhaka%201203%2C%20Bangladesh&t=&z=16&ie=UTF8&iwloc=&output=embed',
+      'https://maps.google.com/maps?q=23.7210647,90.4165192+(Ashik%20Orthopaedic%20Trauma%20Care)&hl=en&z=17&output=embed',
   },
   socialLinks: {
     facebook: 'https://www.facebook.com/dr.ashiqur.shuvo',
@@ -245,5 +374,9 @@ export const siteConfig: SiteConfig = {
   seo: {
     googleSiteVerification: import.meta.env.VITE_GSC_VERIFICATION || '',
     gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID || '',
+  },
+  developerCredit: {
+    name: 'Hashtore',
+    url: import.meta.env.VITE_DEVELOPER_URL || 'https://hashtore.com',
   },
 };

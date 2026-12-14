@@ -21,8 +21,8 @@ export const translations = {
       en: 'Expert Orthopedic, Sports Injury & Pain Care',
     },
     heroSubheading: {
-      bn: 'আমি হাঁটু, কাঁধ ও জয়েন্টের ব্যথা, খেলাধুলাজনিত আঘাত, লিগামেন্টের সমস্যা এবং দীর্ঘমেয়াদি ব্যথার কারণ নির্ণয়ে প্রয়োজনীয় পরীক্ষা-নিরীক্ষা করি এবং রোগীর অবস্থা অনুযায়ী বিজ্ঞানসম্মত ও রোগীবান্ধব চিকিৎসা পরামর্শ প্রদান করি।',
-      en: 'I evaluate knee, shoulder, and joint pain, sports injuries, ligament trauma, and chronic musculoskeletal pain, and provide evidence-based care tailored to each patient’s needs.',
+      bn: 'আধুনিক অর্থোপেডিক চিকিৎসা, আর্থ্রোস্কোপি এবং স্পোর্টস ইনজুরি ম্যানেজমেন্টের মাধ্যমে রোগীদের ব্যথা কমানো, জয়েন্টের কার্যক্ষমতা উন্নত করা এবং স্বাভাবিক চলাফেরায় ফিরে আসতে সহায়তা করাই আমার চিকিৎসাসেবার অন্যতম লক্ষ্য। প্রতিটি রোগীর শারীরিক অবস্থা ও প্রয়োজন বিবেচনা করে আমি উপযুক্ত চিকিৎসা পরিকল্পনা গ্রহণে গুরুত্ব দিই।',
+      en: 'My professional focus is on orthopedic care, arthroscopy, and sports injury management. I aim to help patients improve joint function, manage pain, and return to their daily activities through appropriate assessment, evidence-based treatment approaches, and rehabilitation guidance.',
     },
     primaryCta: {
       bn: 'অ্যাপয়েন্টমেন্ট নিন',
@@ -54,32 +54,32 @@ export const translations = {
       en: 'Focused Care to Restore Mobility and Everyday Comfort',
     },
     introBody1: {
-      bn: 'ঢাকার ওয়ারীতে অবস্থিত আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিকে আমি হাড়, জয়েন্ট, পেশী, লিগামেন্ট ও স্পোর্টস ইনজুরিসহ বিভিন্ন দীর্ঘমেয়াদি ব্যথার কারণ নির্ণয় করি এবং রোগীবান্ধব চিকিৎসা পরামর্শ প্রদান করি।',
-      en: 'At Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka, I evaluate and treat bone, joint, muscle, and ligament conditions, sports injuries, and chronic musculoskeletal pain.',
+      bn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠানে (নিটোর) Registrar of Orthopaedic and Trauma হিসেবে কর্মরত থাকার পাশাপাশি ঢাকার ওয়ারীতে অবস্থিত আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিকে আমি নিয়মিত রোগী দেখি। হাড়, জয়েন্ট, পেশী, লিগামেন্ট, ট্রমা ও স্পোর্টস ইনজুরিসহ বিভিন্ন দীর্ঘমেয়াদি ব্যথার কারণ নির্ণয় করে আমি রোগীবান্ধব চিকিৎসা পরামর্শ দিই।',
+      en: 'Serving as Registrar of Orthopaedic and Trauma at NITOR, Dhaka, I also consult regularly at Ashik Orthopedic, Sports Injury & Pain Clinic in Wari, Dhaka. I evaluate bone, joint, muscle, ligament, trauma, and sports-related injuries and provide structured, patient-centered guidance.',
     },
     introBody2: {
       bn: 'প্রতিটি পরামর্শে আমি রোগীর উপসর্গের ইতিহাস মনোযোগ দিয়ে শুনি, প্রয়োজনীয় শারীরিক পরীক্ষা করি এবং দৈনন্দিন জীবনযাত্রার চাহিদা বিবেচনা করে চিকিৎসা পরিকল্পনা সাজাই—যাতে অপ্রয়োজনীয় পরীক্ষা বা অস্ত্রোপচার এড়িয়ে নিরাপদ সুস্থতা নিশ্চিত করা যায়।',
       en: 'During every consultation, I listen carefully to your symptoms, perform a structured physical examination, and explain my findings clearly so we can choose a practical plan without unnecessary tests or procedures.',
     },
     readFullProfile: {
-      bn: 'সম্পূর্ণ পরিচিতি দেখুন',
-      en: 'View Full Profile',
+      bn: 'সম্পূর্ণ পরিচিতি ও সিভি দেখুন',
+      en: 'View Full Profile & Biography',
     },
     trainingSectionKicker: {
-      bn: 'বিশেষায়িত প্রশিক্ষণ',
-      en: 'Specialized Training',
+      bn: 'সার্টিফিকেশন ও বিশেষ প্রশিক্ষণ',
+      en: 'Certifications & Training',
     },
     trainingSectionHeading: {
-      bn: 'পেশাগত প্রশিক্ষণ ও ফেলোশিপ',
-      en: 'Professional Training & Fellowships',
+      bn: 'সার্টিফিকেশন ও বিশেষ প্রশিক্ষণ',
+      en: 'Certifications & Training',
     },
     trainingSectionSub: {
-      bn: 'রোগীদের আধুনিক ও নির্ভরযোগ্য চিকিৎসাসেবা দেওয়ার লক্ষ্যে আমি আর্থ্রোস্কোপিক সার্জারি, মাস্কুলোস্কেলেটাল আল্ট্রাসাউন্ড ও অর্থোপেডিক ট্রমা ব্যবস্থাপনায় বিশেষায়িত প্রশিক্ষণ গ্রহণ করেছি।',
-      en: 'To deliver safe, up-to-date care, I have completed specialized postgraduate training in arthroscopic surgery, musculoskeletal ultrasound in pain medicine, and orthopedic trauma care.',
+      bn: 'আধুনিক অর্থোপেডিক ট্রমা, আর্থ্রোস্কোপিক সার্জারি এবং আল্ট্রাসাউন্ড-গাইডেড ব্যথা ব্যবস্থাপনায় নিরাপদ ও বিজ্ঞানসম্মত চিকিৎসাসেবা দেওয়ার লক্ষ্যে আমি দেশ-বিদেশে নিচের বিশেষায়িত প্রশিক্ষণগুলো সম্পন্ন করেছি।',
+      en: 'To deliver safe, evidence-based orthopedic, arthroscopic, trauma, and pain care, I have completed the following specialized clinical trainings.',
     },
     trainingAboutLink: {
-      bn: 'সকল প্রশিক্ষণ ও যোগ্যতা দেখুন',
-      en: 'View Full Credentials & Education',
+      bn: 'শিক্ষা, অভিজ্ঞতা ও বিস্তারিত যোগ্যতা দেখুন',
+      en: 'View Education, Experience & Credentials',
     },
     treatmentsSectionKicker: { bn: 'চিকিৎসা ক্ষেত্রসমূহ', en: 'Clinical Focus Areas' },
     treatmentsSectionHeading: {
@@ -160,14 +160,14 @@ export const translations = {
     ],
     blogsSectionKicker: { bn: 'স্বাস্থ্য সচেতনতা', en: 'Patient Education' },
     blogsSectionHeading: {
-      bn: 'স্বাস্থ্য পরামর্শ ও সচেতনতামূলক প্রবন্ধ',
+      bn: 'স্বাস্থ্য পরামর্শ ও সচেতনতামূলক কনটেন্ট',
       en: 'Patient Education Articles',
     },
     blogsSectionSub: {
       bn: 'হাড়, জয়েন্ট ও স্পোর্টস ইনজুরি সম্পর্কে রোগীদের সচেতন করতে আমি এখানে সহজবোধ্য ও বিজ্ঞানসম্মত স্বাস্থ্য তথ্য তুলে ধরেছি।',
       en: 'I share clear, medically grounded articles here to help you understand common joint, spine, and sports injuries.',
     },
-    viewAllBlogs: { bn: 'সকল প্রবন্ধ দেখুন', en: 'View All Articles' },
+    viewAllBlogs: { bn: 'সকল কনটেন্ট দেখুন', en: 'View All Articles' },
     readMore: { bn: 'সম্পূর্ণ পড়ুন', en: 'Read More' },
     ctaBannerKicker: { bn: 'চেম্বার ও অ্যাপয়েন্টমেন্ট', en: 'Consultation & Appointments' },
     ctaBannerTitle: {
@@ -269,45 +269,85 @@ export const translations = {
   },
   about: {
     pageTitle: {
-      bn: 'চিকিৎসক পরিচিতি | ডাঃ মোঃ আশিকুর রহমান শুভ',
-      en: 'About | Dr. Md. Ashikur Rahman Shuvo',
+      bn: 'চিকিৎসক পরিচিতি | ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'About | Dr. Md. Ashiqur Rahman Shuvo',
     },
-    kicker: { bn: 'চিকিৎসক পরিচিতি', en: 'Specialist Profile' },
+    kicker: { bn: 'চিকিৎসক পরিচিতি', en: 'Doctor Introduction' },
     introTitle: {
-      bn: 'ডাঃ মোঃ আশিকুর রহমান শুভ',
-      en: 'Dr. Md. Ashikur Rahman Shuvo',
+      bn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Dr. Md. Ashiqur Rahman Shuvo',
     },
     bioLead: {
-      bn: 'অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ম্যানেজমেন্ট বিশেষজ্ঞ হিসেবে আমি হাড়, জয়েন্ট, লিগামেন্ট ও পেশীর ব্যথাসহ বিভিন্ন ক্রীড়াজনিত আঘাতের নির্ভরযোগ্য মূল্যায়ন করি এবং রোগীবান্ধব চিকিৎসা পরামর্শ প্রদান করি।',
-      en: 'As an Orthopedic, Sports Injury & Pain Management Specialist, I evaluate bone, joint, ligament, and muscle conditions as well as sports injuries, and provide structured, patient-centered care.',
+      bn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ একজন অর্থোপেডিক সার্জন, যিনি আর্থ্রোস্কোপি, স্পোর্টস ইনজুরি এবং ট্রমা চিকিৎসায় বিশেষ আগ্রহ ও দক্ষতা নিয়ে কাজ করছেন। বর্তমানে তিনি ঢাকার জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠানে (নিটোর) Registrar of Orthopaedic and Trauma হিসেবে কর্মরত।',
+      en: 'Dr. Md. Ashiqur Rahman Shuvo is an Orthopedic Surgeon working with a dedicated focus on arthroscopy, sports injuries, and orthopedic trauma, currently serving as Registrar of Orthopaedic and Trauma at NITOR, Dhaka.',
     },
     bioBody: {
       bn: 'আমি বিশ্বাস করি, সুস্থতার প্রথম ধাপ হলো রোগীর কথা মনোযোগ দিয়ে শোনা এবং ব্যথার আসল কারণটি সহজ ভাষায় বুঝিয়ে বলা। ওয়ারীর চেম্বারে আমি প্রতিটি রোগীকে পর্যাপ্ত সময় নিয়ে পরীক্ষা করি এবং ওষুধ, ফিজিওথেরাপি কিংবা প্রয়োজনে সার্জিক্যাল চিকিৎসার সুবিধা ও সীমাবদ্ধতা স্পষ্টভাবে জানিয়ে চিকিৎসা পরিকল্পনা নির্ধারণ করি।',
-      en: 'I believe effective recovery starts with listening carefully to each patient and explaining the root cause of discomfort in clear language. At my Wari clinic, I examine every patient thoroughly and discuss both non-surgical and surgical options transparently before we decide on a plan.',
+      en: 'I believe effective recovery starts with listening carefully to each patient and explaining the root cause of discomfort in clear language. At my Wari clinic, I examine every patient thoroughly and discuss both non-surgical and surgical options transparently before choosing a plan.',
     },
-    credentialsKicker: {
-      bn: 'যোগ্যতা ও প্রশিক্ষণ',
-      en: 'Training & Education',
+    biographyKicker: {
+      bn: 'জীবনবৃত্তান্ত',
+      en: 'Biography',
     },
-    credentialsHeading: {
-      bn: 'পেশাগত প্রশিক্ষণ ও অর্জন',
-      en: 'Professional Training & Credentials',
+    biographyHeading: {
+      bn: 'পেশাগত জীবনবৃত্তান্ত',
+      en: 'Professional Biography',
     },
-    trainingSubsectionHeading: {
-      bn: 'পেশাগত প্রশিক্ষণ ও ফেলোশিপ',
-      en: 'Professional Training & Fellowships',
+    educationKicker: {
+      bn: 'একাডেমিক পটভূমি',
+      en: 'Academic Background',
     },
     educationSubsectionHeading: {
       bn: 'শিক্ষাগত যোগ্যতা',
-      en: 'Academic Education',
+      en: 'Educational Qualifications',
+    },
+    experienceKicker: {
+      bn: 'কর্মজীবন',
+      en: 'Career Progression',
+    },
+    experienceTimelineHeading: {
+      bn: 'পেশাগত অভিজ্ঞতা ও কর্মজীবন',
+      en: 'Professional Experience',
+    },
+    responsibilitiesLabel: {
+      bn: 'মূল দায়িত্বসমূহ:',
+      en: 'Key Responsibilities:',
+    },
+    credentialsKicker: {
+      bn: 'বিশেষায়িত যোগ্যতা',
+      en: 'Postgraduate Courses & Fellowships',
+    },
+    trainingSubsectionHeading: {
+      bn: 'সার্টিফিকেশন ও বিশেষ প্রশিক্ষণ',
+      en: 'Certifications & Training',
+    },
+    skillsKicker: {
+      bn: 'ক্লিনিক্যাল সক্ষমতা',
+      en: 'Core Capabilities',
+    },
+    skillsHeading: {
+      bn: 'পেশাগত দক্ষতা',
+      en: 'Professional Skills',
+    },
+    interestsKicker: {
+      bn: 'চিকিৎসা ক্ষেত্র',
+      en: 'Clinical Scope',
+    },
+    interestsHeading: {
+      bn: 'বিশেষ আগ্রহ ও চিকিৎসার ক্ষেত্রসমূহ',
+      en: 'Areas of Specialization',
+    },
+    objectiveKicker: {
+      bn: 'চিকিৎসাসেবার লক্ষ্য',
+      en: 'Clinical Mission',
+    },
+    objectiveHeading: {
+      bn: 'চিকিৎসকের পেশাগত লক্ষ্য',
+      en: 'Professional Objective',
     },
     experienceHeading: {
       bn: 'ক্লিনিক্যাল অনুশীলন ও চেম্বার',
       en: 'Clinical Practice & Chamber',
-    },
-    interestsHeading: {
-      bn: 'চিকিৎসা ও ক্লিনিক্যাল আগ্রহের প্রধান ক্ষেত্রসমূহ',
-      en: 'Areas of Clinical Focus',
     },
     clinicalInterests: {
       bn: [
@@ -378,16 +418,16 @@ export const translations = {
     },
     arthroscopySection: {
       kicker: {
-        bn: 'বিশেষায়িত আর্থ্রোস্কোপিক প্রশিক্ষণ ও মূল্যায়ন',
-        en: 'Specialized Surgical Training & Evaluation',
+        bn: 'মিনিম্যালি ইনভেসিভ জয়েন্ট চিকিৎসা',
+        en: 'Minimally Invasive Joint Care',
       },
       heading: {
-        bn: 'হাঁটু ও কাঁধের আর্থ্রোস্কোপিক সার্জারি',
-        en: 'Arthroscopy Surgery – Knee & Shoulder',
+        bn: 'আধুনিক আর্থ্রোস্কোপিক চিকিৎসা',
+        en: 'Modern Arthroscopic Treatment',
       },
       description: {
-        bn: 'হাঁটু ও কাঁধের জটিল ইনজুরিতে আধুনিক চিকিৎসা প্রদানের জন্য আমি আর্থ্রোস্কোপিক সার্জারিতে পেশাগত প্রশিক্ষণ গ্রহণ করেছি। এর মধ্যে বিশিষ্ট আর্থ্রোস্কোপি সার্জন অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে ফেলোশিপ এবং ২০২৫ সালে এনআইটিওআর-এ ৬ মাসব্যাপী হাতে-কলমে আর্থ্রোস্কোপিক প্রশিক্ষণ অন্তর্ভুক্ত।',
-        en: 'To manage complex knee and shoulder injuries appropriately, I have completed professional training in arthroscopic surgery, including a Fellowship under the guidance of Professor Dr. Amit Joshi and six months of hands-on arthroscopic training at NITOR in 2025.',
+        bn: 'আধুনিক আর্থ্রোস্কোপিক সার্জারি হলো এমন একটি পদ্ধতি, যেখানে বিশেষ ক্যামেরা ও উন্নত যন্ত্রপাতির সাহায্যে ছোট ছোট ছিদ্রের মাধ্যমে জয়েন্টের ভেতরের সমস্যা নির্ণয় ও চিকিৎসা করা হয়। এই পদ্ধতি হাঁটু ও কাঁধের বিভিন্ন লিগামেন্ট, মেনিস্কাস, কার্টিলেজ এবং অন্যান্য জয়েন্ট-সংক্রান্ত সমস্যার চিকিৎসায় ব্যবহার করা হয়। রোগীর আঘাতের ধরন, সমস্যা এবং শারীরিক অবস্থা অনুযায়ী উপযুক্ত চিকিৎসা পদ্ধতি নির্বাচন করা হয়।',
+        en: 'Arthroscopic surgery is a minimally invasive surgical technique that uses a specialized camera and instruments inserted through small incisions to examine and treat problems inside a joint. It is used in the management of selected knee and shoulder conditions, including ligament injuries, meniscus tears, cartilage problems, and other joint-related disorders. The appropriate treatment approach depends on the patient’s condition and clinical assessment.',
       },
       conservativeNote: {
         bn: 'হাঁটু বা কাঁধের প্রতিটি আঘাতেই সার্জারির প্রয়োজন হয় না। অনেক লিগামেন্ট, টেন্ডন ও জয়েন্টের সমস্যাই ওষুধ, ফিজিওথেরাপি ও দৈনন্দিন কাজের ধরন পরিবর্তনের মাধ্যমে ভালো হয়। আমি প্রতিটি রোগীর ক্লিনিক্যাল পরীক্ষা ও ইমেজিং মূল্যায়ন করি এবং কেবল প্রকৃতপক্ষে প্রয়োজন হলেই আর্থ্রোস্কোপিক সার্জারির পরামর্শ দিই।',
@@ -405,8 +445,8 @@ export const translations = {
   },
   journals: {
     pageTitle: {
-      bn: 'গবেষণা ও সম্মেলন | ডাঃ মোঃ আশিকুর রহমান শুভ',
-      en: 'Research & Events | Dr. Md. Ashikur Rahman Shuvo',
+      bn: 'গবেষণা ও সম্মেলন | ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Research & Events | Dr. Md. Ashiqur Rahman Shuvo',
     },
     kicker: { bn: 'গবেষণা ও সম্মেলন', en: 'Research & Events' },
     heading: {
@@ -419,7 +459,7 @@ export const translations = {
     },
     allRecords: { bn: 'সকল রেকর্ড', en: 'All Records' },
     categories: [
-      { id: 'research', label: { bn: 'গবেষণা প্রবন্ধ', en: 'Research Publications' } },
+      { id: 'research', label: { bn: 'গবেষণা কনটেন্ট', en: 'Research Publications' } },
       { id: 'journal', label: { bn: 'জার্নাল আর্টিকেল', en: 'Journal Articles' } },
       { id: 'case-report', label: { bn: 'কেস রিপোর্ট', en: 'Case Reports' } },
       { id: 'conference', label: { bn: 'কনফারেন্স উপস্থাপনা', en: 'Conference Presentations' } },
@@ -429,7 +469,7 @@ export const translations = {
       en: 'Publications Will Be Updated Soon',
     },
     emptyBody: {
-      bn: 'এই আর্কাইভে আমি কেবল প্রকাশিত গবেষণা প্রবন্ধ, জার্নাল আর্টিকেল, ডিওআই (DOI) এবং কনফারেন্স উপস্থাপনার যাচাইকৃত তথ্যই প্রকাশ করি। অনুমোদিত তালিকা চূড়ান্ত হলে তা এখানে যুক্ত করা হবে।',
+      bn: 'এই আর্কাইভে আমি কেবল প্রকাশিত গবেষণা কনটেন্ট, জার্নাল আর্টিকেল, ডিওআই (DOI) এবং কনফারেন্স উপস্থাপনার যাচাইকৃত তথ্যই প্রকাশ করি। অনুমোদিত তালিকা চূড়ান্ত হলে তা এখানে যুক্ত করা হবে।',
       en: 'In this archive, I publish only verified journal citations, DOIs, and conference records. Confirmed academic entries will be added here once finalized.',
     },
     academicInterestsHeading: {
@@ -460,8 +500,8 @@ export const translations = {
   },
   blogs: {
     pageTitle: {
-      bn: 'স্বাস্থ্য ব্লগ | ডাঃ মোঃ আশিকুর রহমান শুভ',
-      en: 'Health Blog | Dr. Md. Ashikur Rahman Shuvo',
+      bn: 'স্বাস্থ্য ব্লগ | ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Health Blog | Dr. Md. Ashiqur Rahman Shuvo',
     },
     kicker: { bn: 'রোগী সচেতনতা ব্লগ', en: 'Patient Education Blog' },
     heading: {
@@ -469,29 +509,29 @@ export const translations = {
       en: 'Orthopedic & Sports Injury Health Articles',
     },
     subheading: {
-      bn: 'জয়েন্টের যত্ন, খেলার মাঠের আঘাত প্রতিরোধ এবং কখন চিকিৎসকের পরামর্শ নেওয়া উচিত—সে বিষয়ে রোগীদের জন্য আমি এখানে সহজবোধ্য ও বিজ্ঞানসম্মত প্রবন্ধ প্রকাশ করি।',
+      bn: 'জয়েন্টের যত্ন, খেলার মাঠের আঘাত প্রতিরোধ এবং কখন চিকিৎসকের পরামর্শ নেওয়া উচিত—সে বিষয়ে রোগীদের জন্য আমি এখানে সহজবোধ্য ও বিজ্ঞানসম্মত কনটেন্ট প্রকাশ করি।',
       en: 'I write these medically responsible articles to share practical guidance on joint care, sports injury prevention, and knowing when to seek an orthopedic evaluation.',
     },
     notFoundTitle: {
-      bn: 'প্রবন্ধটি পাওয়া যায়নি',
+      bn: 'কনটেন্টটি পাওয়া যায়নি',
       en: 'Article Not Found',
     },
     categories: {
-      all: { bn: 'সকল প্রবন্ধ', en: 'All Articles' },
+      all: { bn: 'সকল কনটেন্ট', en: 'All Articles' },
       shoulder: { bn: 'কাঁধের যত্ন', en: 'Shoulder Care' },
       knee: { bn: 'হাঁটুর স্বাস্থ্য', en: 'Knee Health' },
       sports: { bn: 'স্পোর্টস ইনজুরি', en: 'Sports Injury' },
       ankle: { bn: 'গোড়ালি ও পা', en: 'Ankle & Foot' },
     },
     authorLabel: { bn: 'লেখক', en: 'Author' },
-    shareHeading: { bn: 'প্রবন্ধটি শেয়ার করুন', en: 'Share This Article' },
+    shareHeading: { bn: 'কনটেন্টটি শেয়ার করুন', en: 'Share This Article' },
     copyLink: { bn: 'লিংক কপি করুন', en: 'Copy Link' },
     linkCopied: { bn: 'লিংক কপি হয়েছে', en: 'Link Copied' },
-    relatedHeading: { bn: 'সম্পর্কিত আরও প্রবন্ধ', en: 'Related Articles' },
-    backToBlogs: { bn: 'সকল প্রবন্ধে ফিরে যান', en: 'Back to All Articles' },
+    relatedHeading: { bn: 'সম্পর্কিত আরও কনটেন্ট', en: 'Related Articles' },
+    backToBlogs: { bn: 'সকল কনটেন্টে ফিরে যান', en: 'Back to All Articles' },
     keyTakeawayLabel: { bn: 'মূল কথা', en: 'Key Takeaway' },
     disclaimer: {
-      bn: 'গুরুত্বপূর্ণ দ্রষ্টব্য: এই প্রবন্ধের তথ্য কেবল সাধারণ স্বাস্থ্য সচেতনতার উদ্দেশ্যে লিখিত। এটি সরাসরি চিকিৎসকের পরামর্শ, শারীরিক পরীক্ষা বা রোগ নির্ণয়ের বিকল্প নয়। যেকোনো উপসর্গ বা আঘাতের জন্য সরাসরি আমার বা একজন যোগ্য চিকিৎসকের পরামর্শ নিন।',
+      bn: 'গুরুত্বপূর্ণ দ্রষ্টব্য: এই কনটেন্টের তথ্য কেবল সাধারণ স্বাস্থ্য সচেতনতার উদ্দেশ্যে লিখিত। এটি সরাসরি চিকিৎসকের পরামর্শ, শারীরিক পরীক্ষা বা রোগ নির্ণয়ের বিকল্প নয়। যেকোনো উপসর্গ বা আঘাতের জন্য সরাসরি আমার বা একজন যোগ্য চিকিৎসকের পরামর্শ নিন।',
       en: 'Medical Disclaimer: Articles on this site are written for general awareness only and do not replace an in-person consultation, physical examination, or individualized diagnosis. Always consult a qualified physician regarding any injury or persistent symptoms.',
     },
   },
@@ -603,12 +643,12 @@ export const translations = {
     clinicInfo: { bn: 'চেম্বারের তথ্য', en: 'Chamber Details' },
     schedule: { bn: 'রোগী দেখার সময়', en: 'Visiting Schedule' },
     facebookLabel: {
-      bn: 'ফেসবুক পেজ: ডাঃ আশিকুর রহমান শুভ',
-      en: 'Facebook: Dr. Ashikur Rahman Shuvo',
+      bn: 'ফেসবুক পেজ: ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      en: 'Facebook: Dr. Ashiqur Rahman Shuvo',
     },
     fellowshipNote: {
-      bn: 'আর্থ্রোস্কোপি সার্জারিতে ফেলোশিপ (অধ্যাপক ডাঃ অমিত যোশীর তত্ত্বাবধানে)',
-      en: 'Fellowship in Arthroscopy Surgery (under Prof. Dr. Amit Joshi)',
+      bn: 'রেজিস্ট্রার, অর্থোপেডিক ও ট্রমা — জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর), ঢাকা',
+      en: 'Registrar of Orthopaedic and Trauma — NITOR, Dhaka, Bangladesh',
     },
     medicalDisclaimer: {
       bn: 'এই ওয়েবসাইটের তথ্য কেবল সাধারণ স্বাস্থ্য সচেতনতার উদ্দেশ্যে প্রদান করা হয়েছে; এটি সরাসরি চিকিৎসকের পরামর্শের বিকল্প নয়।',

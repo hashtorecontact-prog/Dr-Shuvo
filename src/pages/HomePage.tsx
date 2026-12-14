@@ -20,6 +20,7 @@ import { TreatmentIcon } from '../components/TreatmentIcon';
 import { JointExplorer } from '../components/JointExplorer';
 import { CarePathway } from '../components/CarePathway';
 import { ConferenceGallery } from '../components/ConferenceGallery';
+import { HomeVideoShowcase } from '../components/HomeVideoShowcase';
 import { AppointmentBanner } from '../components/AppointmentBanner';
 
 const FEATURED_TREATMENT_SLUGS = [
@@ -135,8 +136,12 @@ export function HomePage() {
                 <p className="text-lg font-bold text-white">
                   {t(siteConfig.doctor.name)}
                 </p>
-                <p className="mt-0.5 text-sm text-[#EAF4FF]/80">
+                <p className="mt-0.5 text-sm font-medium text-[#EAF4FF]/90">
                   {t(siteConfig.doctor.specialization)}
+                </p>
+                <p className="mt-1 text-xs sm:text-sm text-[#EAF4FF]/75">
+                  {t(siteConfig.doctor.currentDesignation)} ·{' '}
+                  {lang === 'bn' ? 'নিটোর (NITOR), ঢাকা' : 'NITOR, Dhaka'}
                 </p>
               </div>
 
@@ -186,9 +191,14 @@ export function HomePage() {
                 <p className="text-xs font-medium text-[#172B4D]/65">
                   {t(translations.home.addressLabel)}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#0B2D5C]">
+                <a
+                  href={siteConfig.chamber.googleMapsDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block text-sm font-semibold text-[#0B2D5C] hover:text-[#1769D2] transition-colors"
+                >
                   {tn(siteConfig.chamber.addressLine1)}
-                </p>
+                </a>
                 <p className="text-xs text-[#172B4D]/70">
                   {t(siteConfig.chamber.addressLandmark)}
                 </p>
@@ -296,6 +306,9 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Doctor Introduction Video, Highlighted Promotional Reel & Newest-First Patient/Awareness Videos */}
+      <HomeVideoShowcase />
+
       {/* Specialized Training & Fellowships Highlight */}
       <section className="py-14 sm:py-16 bg-[#EAF4FF]/45 border-y border-[#0B2D5C]/8">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
@@ -321,7 +334,7 @@ export function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {siteConfig.doctor.professionalTraining.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -353,6 +366,10 @@ export function HomePage() {
               </motion.div>
             ))}
           </div>
+
+          <p className="mt-5 text-xs sm:text-sm text-[#172B4D]/75 leading-relaxed">
+            {t(siteConfig.doctor.foundationalTrainingNote)}
+          </p>
         </div>
       </section>
 

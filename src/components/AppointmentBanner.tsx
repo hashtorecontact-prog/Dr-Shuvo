@@ -54,9 +54,14 @@ export function AppointmentBanner() {
                     <p className="font-semibold text-white">
                       {t(siteConfig.chamber.name)}
                     </p>
-                    <p className="mt-0.5 text-[#EAF4FF]/85">
+                    <a
+                      href={siteConfig.chamber.googleMapsDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 block text-[#EAF4FF]/85 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    >
                       {tn(siteConfig.chamber.addressLine1)}
-                    </p>
+                    </a>
                     <p className="text-[#EAF4FF]/70 text-xs mt-0.5">
                       {t(siteConfig.chamber.addressLandmark)}
                     </p>

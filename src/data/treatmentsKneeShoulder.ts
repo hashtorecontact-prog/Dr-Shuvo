@@ -131,12 +131,12 @@ export const treatmentsKneeShoulder: TreatmentItem[] = [
     treatmentApproaches: {
       bn: [
         'প্রাথমিক পর্যায়ে ফোলা কমানো, সাপোর্ট ব্রেস ব্যবহার এবং হাঁটুর স্বাভাবিক নড়াচড়া ফিরিয়ে আনতে আমি নির্দেশনা প্রদান করি।',
-        'রোগীর বয়স, দৈনন্দিন কাজের ধরন ও খেলাধুলায় ফেরার লক্ষ্য অনুযায়ী আমি অস্ত্রোপচারবিহীন ফিজিওথেরাপি অথবা ACL রিকনস্ট্রাকশন সার্জারির বিষয়ে পরামর্শ দিই।',
+        'রোগীর বয়স, দৈনন্দিন কাজের ধরন ও খেলাধুলায় ফেরার লক্ষ্য অনুযায়ী আমি অস্ত্রোপচারবিহীন ফিজিওথেরাপি অথবা আর্থ্রোস্কোপিক ACL রিকনস্ট্রাকশন সার্জারির (যেমন প্রয়োজনভেদে BPTB গ্রাফট, Quadriceps Tendon গ্রাফট বা Lateral Extra-articular Tenodesis—LET) বিষয়ে পরামর্শ দিই।',
         'মেনিস্কাস বা অন্যান্য লিগামেন্টে সাথে আঘাত থাকলে আমি সমন্বিত চিকিৎসা পরিকল্পনা সাজিয়ে দিই।',
       ],
       en: [
         'Early in recovery, I guide swelling control, protective bracing, and exercises to restore full knee motion.',
-        'Based on your knee stability, age, and athletic goals, I counsel you on structured non-surgical rehabilitation versus ACL reconstruction.',
+        'Based on your knee stability, age, and functional goals, I counsel you on structured non-surgical rehabilitation versus arthroscopic ACL reconstruction—selecting graft and stabilization options such as Bone–Patellar Tendon–Bone (BPTB) graft, Quadriceps Tendon graft, or Lateral Extra-articular Tenodesis (LET) according to clinical findings.',
         'When meniscal or collateral ligament injuries are also present, I coordinate an integrated care plan.',
       ],
     },
@@ -203,12 +203,12 @@ export const treatmentsKneeShoulder: TreatmentItem[] = [
     treatmentApproaches: {
       bn: [
         'স্থিতিশীল বা ক্ষয়জনিত টিয়ারে আমি বিশ্রাম, ব্যথা কমানোর ওষুধ ও পেশী শক্তিশালী করার ফিজিওথেরাপির পরামর্শ দিই।',
-        'হাঁটু বারবার আটকে গেলে বা মেরামতযোগ্য টিয়ার থাকলে আমি আর্থ্রোস্কোপিক রিপেয়ার বা প্রয়োজনীয় চিকিৎসার দিকগুলো নিয়ে আলোচনা করি।',
+        'হাঁটু বারবার আটকে গেলে কিংবা মেরামতযোগ্য মেনিস্কাস টিয়ার বা Meniscus Root Injury থাকলে আমি আর্থ্রোস্কোপিক মেনিস্কাস রিপেয়ার (প্রয়োজন অনুযায়ী Inside-out, Outside-in বা All-inside কৌশল) নিয়ে আলোচনা করি।',
         'ভবিষ্যতে হাঁটুর তরুণাস্থি সুরক্ষিত রাখতে আমি ওজন নিয়ন্ত্রণ ও নিরাপদ ব্যায়ামের নির্দেশনা প্রদান করি।',
       ],
       en: [
         'For stable or degenerative tears, I guide non-surgical rehabilitation, load pacing, and targeted muscle strengthening.',
-        'If mechanical locking persists or a repairable tear is present, I discuss arthroscopic repair or selective care options.',
+        'If mechanical locking persists or a repairable tear or meniscus root injury is present, I discuss arthroscopic meniscus repair or meniscus root repair using inside-out, outside-in, or all-inside techniques as clinically appropriate.',
         'I also provide practical advice on long-term joint protection and safe everyday movement.',
       ],
     },
@@ -484,12 +484,12 @@ export const treatmentsKneeShoulder: TreatmentItem[] = [
       bn: [
         'ব্যথার তীব্রতা বেশি থাকলে আমি প্রদাহ নিয়ন্ত্রণ ও জোর না করে হালকা পেন্ডুলাম ব্যায়ামের পরামর্শ দিই।',
         'তীব্র প্রদাহ কমার পর ধাপে ধাপে নিয়ন্ত্রিত স্ট্রেচিং ও ফিজিওথেরাপির মাধ্যমে নমনীয়তা ফিরিয়ে আনার নির্দেশনা দিই।',
-        'ব্যথায় ঘুম বা ফিজিওথেরাপি ব্যাহত হলে আমি নির্দিষ্ট মেডিকেল পদ্ধতি নিয়ে রোগীর সাথে আলোচনা করি।',
+        'ব্যথায় ঘুম বা ফিজিওথেরাপি ব্যাহত হলে আমি প্রয়োজন অনুযায়ী আল্ট্রাসাউন্ড-গাইডেড Shoulder Joint Hydrodilatation বা উপযুক্ত ব্যথা নিয়ন্ত্রণের পদ্ধতি নিয়ে রোগীর সাথে আলোচনা করি।',
       ],
       en: [
         'During the painful freezing phase, I focus on settling inflammation and teaching gentle, non-forcing range-of-motion exercises.',
         'As acute pain eases, I guide progressive, supervised stretching to help restore shoulder mobility.',
-        'If severe pain disrupts sleep or prevents physiotherapy, I discuss targeted medical options.',
+        'If severe pain disrupts sleep or limits physiotherapy, I discuss targeted medical options such as ultrasound-guided shoulder joint hydrodilatation when clinically appropriate.',
       ],
     },
     whenToConsult: {

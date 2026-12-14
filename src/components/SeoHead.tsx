@@ -130,13 +130,25 @@ export function SeoHead({
     name: siteConfig.doctor.name.en,
     alternateName: [
       siteConfig.doctor.name.bn,
-      'Dr. Md. Ashiqur Rahman Shuvo',
+      siteConfig.doctor.shortBrand.bn,
+      'Dr. Md. Ashikur Rahman Shuvo',
     ],
     url: `${baseUrl}/about`,
     image: `${baseUrl}/og-image.jpg`,
-    jobTitle: siteConfig.doctor.specialization.en,
+    jobTitle: `${siteConfig.doctor.currentDesignation.en} | ${siteConfig.doctor.specialization.en}`,
     medicalSpecialty: ['Orthopedic', 'SportsMedicine', 'PainManagement'],
-    worksFor: { '@id': clinicId },
+    worksFor: [
+      { '@id': clinicId },
+      {
+        '@type': 'Hospital',
+        name: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR)',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dhaka',
+          addressCountry: 'BD',
+        },
+      },
+    ],
     ...(sameAsLinks.length > 0 ? { sameAs: sameAsLinks } : {}),
   };
 
@@ -159,28 +171,23 @@ export function SeoHead({
     graphNodes.push(
       {
         ...physicianBaseNode,
-        description: siteConfig.doctor.specialization.en,
+        description: `${siteConfig.doctor.specialization.en} — ${siteConfig.doctor.currentDesignation.en}, NITOR, Dhaka`,
         telephone: siteConfig.chamber.phones.map((p) => p.display),
         hasCredential: [
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'degree',
-            name: 'MS in Orthopedic Surgery (BSMMU, Dhaka, 2022)',
+            name: 'MS in Orthopedic Surgery (Bangladesh Medical University / formerly BSMMU, Dhaka, 2022)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'degree',
-            name: 'MBBS (Dhaka National Medical College, 2010)',
-          },
-          {
-            '@type': 'EducationalOccupationalCredential',
-            credentialCategory: 'fellowship',
-            name: 'Fellowship in Arthroscopy Surgery (Under Prof. Dr. Amit Joshi)',
+            name: 'MBBS (Dhaka National Medical College, Dhaka, 2010)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'certificate',
-            name: '6 Months Hands-on Arthroscopic Training (NITOR, 2025)',
+            name: 'AO Trauma Basic Course (Singapore, 2024)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
@@ -190,7 +197,7 @@ export function SeoHead({
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'certificate',
-            name: 'AO Trauma Basic Course (Singapore, 2024)',
+            name: 'Six Months Hands-on Arthroscopic Training at NITOR (Dhaka, 2025)',
           },
         ],
       },

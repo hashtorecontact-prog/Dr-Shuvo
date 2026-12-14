@@ -107,13 +107,29 @@ function buildRouteJsonLd(
   const physicianBase: Record<string, unknown> = {
     '@type': ['Physician', 'Person'],
     '@id': physicianId,
-    name: 'Dr. Md. Ashikur Rahman Shuvo',
-    alternateName: ['ডাঃ মোঃ আশিকুর রহমান শুভ', 'Dr. Md. Ashiqur Rahman Shuvo'],
+    name: 'Dr. Md. Ashiqur Rahman Shuvo',
+    alternateName: [
+      'ডা. মোহাম্মদ আশিকুর রহমান শুভ',
+      'ডাঃ মোহাম্মদ আশিকুর রহমান শুভ',
+      'Dr. Md. Ashikur Rahman Shuvo',
+    ],
     url: `${siteUrl}/about`,
     image: `${siteUrl}/og-image.jpg`,
-    jobTitle: 'Orthopedic, Sports Injury & Pain Management Specialist',
+    jobTitle:
+      'Registrar of Orthopaedic and Trauma | Orthopedic Surgeon | Arthroscopy & Sports Injury Specialist',
     medicalSpecialty: ['Orthopedic', 'SportsMedicine', 'PainManagement'],
-    worksFor: {'@id': clinicId},
+    worksFor: [
+      {'@id': clinicId},
+      {
+        '@type': 'Hospital',
+        name: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR)',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dhaka',
+          addressCountry: 'BD',
+        },
+      },
+    ],
     sameAs,
   };
 
@@ -136,28 +152,24 @@ function buildRouteJsonLd(
     graphNodes.push(
       {
         ...physicianBase,
-        description: 'Orthopedic, Sports Injury & Pain Management Specialist',
+        description:
+          'Orthopedic Surgeon | Arthroscopy & Sports Injury Specialist — Registrar of Orthopaedic and Trauma, NITOR, Dhaka',
         telephone: phones,
         hasCredential: [
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'degree',
-            name: 'MS in Orthopedic Surgery (BSMMU, Dhaka, 2022)',
+            name: 'MS in Orthopedic Surgery (Bangladesh Medical University / formerly BSMMU, Dhaka, 2022)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'degree',
-            name: 'MBBS (Dhaka National Medical College, 2010)',
-          },
-          {
-            '@type': 'EducationalOccupationalCredential',
-            credentialCategory: 'fellowship',
-            name: 'Fellowship in Arthroscopy Surgery (Under Prof. Dr. Amit Joshi)',
+            name: 'MBBS (Dhaka National Medical College, Dhaka, 2010)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'certificate',
-            name: '6 Months Hands-on Arthroscopic Training (NITOR, 2025)',
+            name: 'AO Trauma Basic Course (Singapore, 2024)',
           },
           {
             '@type': 'EducationalOccupationalCredential',
@@ -167,14 +179,13 @@ function buildRouteJsonLd(
           {
             '@type': 'EducationalOccupationalCredential',
             credentialCategory: 'certificate',
-            name: 'AO Trauma Basic Course (Singapore, 2024)',
+            name: 'Six Months Hands-on Arthroscopic Training at NITOR (Dhaka, 2025)',
           },
         ],
       },
       {
         ...clinicBase,
-        hasMap:
-          'https://www.google.com/maps/search/?api=1&query=19%2F1+Rankin+Street+Wari+Dhaka+1203+Bangladesh',
+        hasMap: 'https://maps.app.goo.gl/dakzQcB9whWzXoCf6',
         areaServed: [
           {'@type': 'Place', name: 'Wari, Dhaka'},
           {'@type': 'Place', name: 'Old Dhaka'},
@@ -369,8 +380,8 @@ export default defineConfig(() => {
               title: pageSeo.home.title.en,
               description: pageSeo.home.description.en,
               keywords: pageSeo.home.keywords.en,
-              heading: 'Dr. Md. Ashikur Rahman Shuvo — Orthopedic, Sports Injury & Pain Management Specialist',
-              headingBn: 'ডাঃ মোঃ আশিকুর রহমান শুভ — অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ম্যানেজমেন্ট বিশেষজ্ঞ',
+              heading: 'Dr. Md. Ashiqur Rahman Shuvo — Orthopedic Surgeon | Arthroscopy & Sports Injury Specialist',
+              headingBn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ — অর্থোপেডিক সার্জন | আর্থ্রোস্কোপি ও স্পোর্টস ইনজুরি বিশেষজ্ঞ',
               summaryBn: pageSeo.home.description.bn,
               ogType: 'website',
               includeClinicSchema: true,
@@ -381,8 +392,8 @@ export default defineConfig(() => {
               title: pageSeo.about.title.en,
               description: pageSeo.about.description.en,
               keywords: pageSeo.about.keywords.en,
-              heading: 'About Dr. Md. Ashikur Rahman Shuvo',
-              headingBn: 'ডাঃ মোঃ আশিকুর রহমান শুভ — পরিচিতি ও প্রশিক্ষণ',
+              heading: 'About Dr. Md. Ashiqur Rahman Shuvo — Registrar of Orthopaedic and Trauma, NITOR',
+              headingBn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ — পরিচিতি, শিক্ষা, অভিজ্ঞতা ও প্রশিক্ষণ',
               summaryBn: pageSeo.about.description.bn,
               ogType: 'website',
               includeClinicSchema: true,
@@ -397,7 +408,7 @@ export default defineConfig(() => {
               title: pageSeo.treatments.title.en,
               description: pageSeo.treatments.description.en,
               keywords: pageSeo.treatments.keywords.en,
-              heading: 'Orthopedic, Sports Injury & Pain Care Conditions',
+              heading: 'Orthopedic, Arthroscopy & Sports Injury Treatments',
               headingBn: 'অর্থোপেডিক, স্পোর্টস ইনজুরি ও জয়েন্ট ব্যথার চিকিৎসাসেবা',
               summaryBn: pageSeo.treatments.description.bn,
               ogType: 'website',
@@ -412,8 +423,8 @@ export default defineConfig(() => {
               title: pageSeo.journals.title.en,
               description: pageSeo.journals.description.en,
               keywords: pageSeo.journals.keywords.en,
-              heading: 'Research & Events — Dr. Md. Ashikur Rahman Shuvo',
-              headingBn: 'গবেষণা ও সম্মেলন — ডাঃ মোঃ আশিকুর রহমান শুভ',
+              heading: 'Research & Events — Dr. Md. Ashiqur Rahman Shuvo',
+              headingBn: 'গবেষণা ও সম্মেলন — ডা. মোহাম্মদ আশিকুর রহমান শুভ',
               summaryBn: pageSeo.journals.description.bn,
               ogType: 'website',
               breadcrumbs: [

@@ -26,7 +26,10 @@ export function TreatmentsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const arthroscopyTrainings = siteConfig.doctor.professionalTraining.slice(0, 2);
+  const arthroscopyTrainings = siteConfig.doctor.professionalTraining.filter(
+    (item) =>
+      item.id === 'nitor-arthroscopy-training' || item.id === 'ao-trauma-basic'
+  );
   const arthroscopyRelatedTreatments = treatmentsData.filter((item) =>
     ['acl-injury', 'meniscus-injury', 'rotator-cuff-injuries', 'shoulder-pain'].includes(
       item.slug
