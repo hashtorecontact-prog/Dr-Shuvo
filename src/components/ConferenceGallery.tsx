@@ -63,14 +63,14 @@ export function ConferenceGallery() {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F6F8FB]">
+    <section className="py-10 sm:py-20 bg-[#F6F8FB]">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+            <p className="text-[11px] sm:text-sm font-semibold text-[#1769D2]">
               {t(translations.conferenceGallery.kicker)}
             </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
+            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold text-[#0B2D5C]">
               {t(translations.conferenceGallery.heading)}
             </h2>
           </div>
@@ -80,16 +80,16 @@ export function ConferenceGallery() {
               href={siteConfig.socialLinks.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center gap-2 self-start rounded-xl border border-[#0B2D5C]/15 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#EAF4FF] whitespace-nowrap"
+              className="inline-flex min-h-[38px] sm:min-h-[42px] items-center gap-2 self-start rounded-xl border border-[#0B2D5C]/15 bg-white px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#EAF4FF] whitespace-nowrap"
             >
               <span>{t(translations.conferenceGallery.facebookCta)}</span>
-              <ExternalLink className="h-4 w-4 text-[#1769D2]" />
+              <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#1769D2]" />
             </a>
           )}
         </div>
 
         {/* Asymmetric 3-Photo Bento Showcase */}
-        <div className="mt-8 grid gap-5 md:grid-cols-12">
+        <div className="mt-5 sm:mt-8 grid gap-3.5 sm:gap-5 md:grid-cols-12">
           {CONFERENCE_ITEMS.map((item, index) => {
             const isFeature = index === 0;
             const dims = mediaDimensions[item.imageKey];
@@ -105,8 +105,8 @@ export function ConferenceGallery() {
                 transition={{ duration: 0.3, delay: index * 0.06 }}
                 className={`group relative overflow-hidden rounded-2xl border border-[#0B2D5C]/12 bg-[#0B2D5C] text-left cursor-pointer ${
                   isFeature
-                    ? 'md:col-span-6 aspect-[4/3]'
-                    : 'md:col-span-3 aspect-[4/3] md:aspect-auto md:min-h-[320px]'
+                    ? 'md:col-span-6 aspect-[16/10] md:aspect-[4/3]'
+                    : 'md:col-span-3 aspect-[16/10] md:aspect-auto md:min-h-[320px]'
                 }`}
               >
                 <picture className="block h-full w-full">
@@ -126,14 +126,14 @@ export function ConferenceGallery() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#0B2D5C]/90 via-[#0B2D5C]/30 to-transparent"
                 />
-                <div className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-sm opacity-90 group-hover:bg-[#1769D2] transition-colors">
-                  <Maximize2 className="h-4 w-4" />
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-white/15 text-white backdrop-blur-sm opacity-90 group-hover:bg-[#1769D2] transition-colors">
+                  <Maximize2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <p className="text-sm sm:text-base font-bold leading-snug">
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5 text-white">
+                  <p className="text-xs sm:text-base font-bold leading-snug">
                     {t(item.title)}
                   </p>
-                  <p className="mt-1 text-xs text-[#EAF4FF]/85 line-clamp-2">
+                  <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#EAF4FF]/85 line-clamp-2">
                     {t(item.caption)}
                   </p>
                 </div>

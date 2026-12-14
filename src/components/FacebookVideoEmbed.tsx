@@ -49,7 +49,7 @@ export function FacebookVideoEmbed({
     <div
       ref={containerRef}
       style={{ aspectRatio: `${width} / ${height}` }}
-      className={`relative w-full overflow-hidden bg-[#071E3E] ${className}`}
+      className={`relative w-full max-w-full overflow-hidden bg-[#071E3E] ${className}`}
     >
       <iframe
         src={embedUrl}
@@ -69,7 +69,7 @@ export function FacebookVideoEmbed({
           border: 'none',
           overflow: 'hidden',
         }}
-        className="block"
+        className="absolute left-0 top-0 block"
       />
     </div>
   );

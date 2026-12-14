@@ -164,23 +164,23 @@ export function JointExplorer() {
   return (
     <section
       id="joint-explorer"
-      className="py-16 sm:py-20 bg-[#F6F8FB] border-y border-[#0B2D5C]/8"
+      className="py-10 sm:py-20 bg-[#F6F8FB] border-y border-[#0B2D5C]/8"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+          <p className="text-[11px] sm:text-sm font-semibold text-[#1769D2]">
             {t(translations.jointExplorer.kicker)}
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
+          <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold text-[#0B2D5C]">
             {t(translations.jointExplorer.heading)}
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#172B4D]/80 leading-relaxed">
+          <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-base text-[#172B4D]/80 leading-relaxed">
             {t(translations.jointExplorer.subheading)}
           </p>
         </div>
 
         {/* Interactive Region Selector Pills/Tabs */}
-        <div className="mt-7 flex flex-wrap gap-2">
+        <div className="mt-5 sm:mt-7 flex flex-wrap gap-1.5 sm:gap-2">
           {JOINT_REGIONS.map((region) => {
             const isActive = region.id === selectedId;
             return (
@@ -188,7 +188,7 @@ export function JointExplorer() {
                 key={region.id}
                 type="button"
                 onClick={() => setSelectedId(region.id)}
-                className={`relative min-h-[42px] rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative min-h-[34px] sm:min-h-[42px] rounded-xl px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? 'text-white'
                     : 'bg-white text-[#0B2D5C] border border-[#0B2D5C]/12 hover:bg-[#EAF4FF]'
@@ -210,10 +210,10 @@ export function JointExplorer() {
         </div>
 
         {/* Main Interactive Explorer Panel */}
-        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-5 sm:mt-8 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Anatomical Joint SVG Selector */}
-          <div className="lg:col-span-4 rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 flex flex-col items-center justify-between">
-            <div className="w-full flex items-center justify-between text-xs font-medium text-[#172B4D]/60">
+          <div className="lg:col-span-4 rounded-2xl border border-[#0B2D5C]/10 bg-white p-4 sm:p-6 flex flex-col items-center justify-between">
+            <div className="w-full flex items-center justify-between text-[11px] sm:text-xs font-medium text-[#172B4D]/60">
               <span>{t(translations.jointExplorer.diagramHeader)}</span>
               <span className="text-[#1769D2] font-semibold">
                 {t(activeRegion.label)}
@@ -222,7 +222,7 @@ export function JointExplorer() {
 
             <svg
               viewBox="0 0 240 380"
-              className="my-4 h-72 sm:h-80 w-full max-w-[230px]"
+              className="my-2 sm:my-4 h-44 sm:h-80 w-full max-w-[160px] sm:max-w-[230px]"
               role="img"
               aria-label={t(translations.jointExplorer.diagramAriaLabel)}
             >
@@ -339,27 +339,27 @@ export function JointExplorer() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="h-full rounded-2xl border border-[#0B2D5C]/10 bg-white p-6 sm:p-8 flex flex-col justify-between"
+                className="h-full rounded-2xl border border-[#0B2D5C]/10 bg-white p-4 sm:p-8 flex flex-col justify-between"
               >
-                <div className="grid gap-6 md:grid-cols-12 md:items-start">
+                <div className="grid gap-4 sm:gap-6 md:grid-cols-12 md:items-start">
                   <div className="md:col-span-7">
-                    <h3 className="text-2xl font-bold text-[#0B2D5C]">
+                    <h3 className="text-lg sm:text-2xl font-bold text-[#0B2D5C]">
                       {t(activeRegion.label)}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base text-[#172B4D]/80 leading-relaxed">
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-[#172B4D]/80 leading-relaxed">
                       {t(activeRegion.subtitle)}
                     </p>
 
-                    <p className="mt-5 text-xs font-semibold text-[#1769D2]">
+                    <p className="mt-3.5 sm:mt-5 text-[11px] sm:text-xs font-semibold text-[#1769D2]">
                       {t(translations.jointExplorer.commonSymptomsLabel)}
                     </p>
-                    <ul className="mt-2.5 space-y-2">
+                    <ul className="mt-2 space-y-1.5 sm:space-y-2">
                       {tList(activeRegion.symptoms).map((symptom, idx) => (
                         <li
                           key={idx}
-                          className="flex items-start gap-2.5 text-sm text-[#172B4D]/85"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#172B4D]/85"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1769D2]" />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#1769D2]" />
                           <span>{symptom}</span>
                         </li>
                       ))}
@@ -367,7 +367,7 @@ export function JointExplorer() {
                   </div>
 
                   <div className="md:col-span-5">
-                    <div className="overflow-hidden rounded-xl border border-[#0B2D5C]/10 aspect-[4/3] bg-[#F6F8FB]">
+                    <div className="overflow-hidden rounded-xl border border-[#0B2D5C]/10 aspect-[16/10] md:aspect-[4/3] bg-[#F6F8FB]">
                       <ResponsiveImage
                         imageKey={activeRegion.imageKey}
                         alt={t(activeRegion.label)}
@@ -377,29 +377,29 @@ export function JointExplorer() {
                 </div>
 
                 {/* Matching Treatments Links */}
-                <div className="mt-6 border-t border-[#0B2D5C]/10 pt-5">
-                  <p className="text-xs font-semibold text-[#172B4D]/65">
+                <div className="mt-4 sm:mt-6 border-t border-[#0B2D5C]/10 pt-3.5 sm:pt-5">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#172B4D]/65">
                     {t(translations.jointExplorer.matchingGuidesLabel)}
                   </p>
-                  <div className="mt-3 flex flex-wrap gap-2.5">
+                  <div className="mt-2 sm:mt-3 flex flex-wrap gap-1.5 sm:gap-2.5">
                     {matchingTreatments.map((treatment) => (
                       <Link
                         key={treatment.id}
                         to={`/treatments/${treatment.slug}`}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#0B2D5C]/15 bg-[#F6F8FB] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#1769D2] hover:text-white hover:border-[#1769D2]"
+                        className="inline-flex min-h-[32px] sm:min-h-[40px] items-center gap-1.5 rounded-xl border border-[#0B2D5C]/15 bg-[#F6F8FB] px-3 py-1.5 text-[11px] sm:text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#1769D2] hover:text-white hover:border-[#1769D2]"
                       >
                         <span>{t(treatment.title)}</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                       </Link>
                     ))}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0B2D5C]/8">
+                  <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-[#0B2D5C]/8">
                     <Link
                       to="/contact"
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#1769D2] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#0B2D5C]"
+                      className="inline-flex min-h-[36px] sm:min-h-[42px] items-center gap-1.5 sm:gap-2 rounded-xl bg-[#1769D2] px-4 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#0B2D5C]"
                     >
-                      <CalendarCheck className="h-4 w-4" />
+                      <CalendarCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       <span>{t(translations.jointExplorer.bookAreaCta)}</span>
                     </Link>
 

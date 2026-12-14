@@ -19,30 +19,30 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0B2D5C] text-white">
-      <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1200px] px-4 py-9 sm:py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-7 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Specialist & Chamber Overview */}
           <div className="lg:col-span-5">
-            <p className="text-lg font-bold text-white">
+            <p className="text-base sm:text-lg font-bold text-white">
               {t(siteConfig.doctor.name)}
             </p>
-            <p className="mt-1.5 text-sm text-[#EAF4FF]/90">
+            <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-[#EAF4FF]/90">
               {t(siteConfig.doctor.specialization)}
             </p>
-            <p className="mt-1.5 text-xs sm:text-sm font-medium text-[#EAF4FF]/80">
+            <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm font-medium text-[#EAF4FF]/80">
               {t(translations.footer.fellowshipNote)}
             </p>
-            <p className="mt-4 text-sm text-white/75 leading-relaxed max-w-md">
+            <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-white/75 leading-relaxed max-w-md">
               {t(translations.footer.medicalDisclaimer)}
             </p>
 
             {siteConfig.socialLinks.facebook && (
-              <div className="mt-5">
+              <div className="mt-4 sm:mt-5">
                 <a
                   href={siteConfig.socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                 >
                   <span>{t(translations.footer.facebookLabel)}</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -53,10 +53,10 @@ export function Footer() {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-semibold text-[#EAF4FF]">
+            <h2 className="text-xs sm:text-sm font-semibold text-[#EAF4FF]">
               {t(translations.footer.quickLinks)}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+            <ul className="mt-3 sm:mt-4 grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2 sm:gap-y-2.5 text-xs sm:text-sm text-white/80">
               {links.map((item) => (
                 <li key={item.to}>
                   <Link
@@ -72,10 +72,10 @@ export function Footer() {
 
           {/* Column 3: Chamber Contact & Schedule */}
           <div className="lg:col-span-4">
-            <h2 className="text-sm font-semibold text-[#EAF4FF]">
+            <h2 className="text-xs sm:text-sm font-semibold text-[#EAF4FF]">
               {t(translations.footer.clinicInfo)}
             </h2>
-            <div className="mt-4 space-y-3.5 text-sm text-white/85">
+            <div className="mt-3 sm:mt-4 space-y-2.5 sm:space-y-3.5 text-xs sm:text-sm text-white/85">
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EAF4FF]" />
                 <div>
@@ -124,7 +124,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/15 pt-6 text-xs text-white/70">
+        <div className="mt-8 sm:mt-12 border-t border-white/15 pt-5 sm:pt-6 text-xs text-white/70">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © <span className="font-num">{currentYear}</span>{' '}

@@ -82,20 +82,20 @@ export function CarePathway() {
   const CurrentIcon = current.icon;
 
   return (
-    <section className="py-16 sm:py-20 bg-white">
+    <section className="py-10 sm:py-20 bg-white">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs sm:text-sm font-semibold text-[#1769D2]">
+          <p className="text-[11px] sm:text-sm font-semibold text-[#1769D2]">
             {t(translations.carePathway.kicker)}
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#0B2D5C]">
+          <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl font-bold text-[#0B2D5C]">
             {t(translations.carePathway.heading)}
           </h2>
         </div>
 
-        <div className="mt-9 grid gap-6 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-5 sm:mt-9 grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Step Selector */}
-          <div className="lg:col-span-6 space-y-3">
+          <div className="lg:col-span-6 space-y-2.5 sm:space-y-3">
             {PATHWAY_STEPS.map((item, idx) => {
               const Icon = item.icon;
               const isActive = idx === activeIndex;
@@ -104,32 +104,32 @@ export function CarePathway() {
                   key={item.step}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`w-full text-left rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer ${
+                  className={`w-full text-left rounded-2xl border p-3 sm:p-5 transition-all cursor-pointer ${
                     isActive
                       ? 'border-[#1769D2] bg-[#EAF4FF]/70 shadow-sm'
                       : 'border-[#0B2D5C]/10 bg-[#F6F8FB] hover:bg-white hover:border-[#0B2D5C]/25'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
+                  <div className="flex items-start gap-3 sm:gap-4">
                     <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      className={`flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         isActive
                           ? 'bg-[#1769D2] text-white'
                           : 'bg-white text-[#0B2D5C] border border-[#0B2D5C]/10'
                       }`}
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-bold text-[#0B2D5C]">
+                        <h3 className="text-sm sm:text-base font-bold text-[#0B2D5C]">
                           {t(item.title)}
                         </h3>
-                        <span className="text-xs font-bold text-[#1769D2] tabular-nums">
+                        <span className="text-[11px] sm:text-xs font-bold text-[#1769D2] tabular-nums">
                           {lang === 'bn' ? item.stepBn : item.step}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs sm:text-sm text-[#172B4D]/80 leading-relaxed">
+                      <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-[#172B4D]/80 leading-relaxed">
                         {t(item.summary)}
                       </p>
                     </div>
@@ -148,33 +148,33 @@ export function CarePathway() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="h-full rounded-2xl bg-[#0B2D5C] p-7 sm:p-10 text-white flex flex-col justify-between"
+                className="h-full rounded-2xl bg-[#0B2D5C] p-4 sm:p-10 text-white flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/12 text-[#EAF4FF]">
-                      <CurrentIcon className="h-7 w-7" />
+                    <div className="flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl sm:rounded-2xl bg-white/12 text-[#EAF4FF]">
+                      <CurrentIcon className="h-5 w-5 sm:h-7 sm:w-7" />
                     </div>
-                    <span className="text-3xl font-bold text-white/25 tabular-nums">
+                    <span className="text-2xl sm:text-3xl font-bold text-white/25 tabular-nums">
                       {lang === 'bn' ? current.stepBn : current.step}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-2xl sm:text-3xl font-bold text-white leading-snug">
+                  <h3 className="mt-4 sm:mt-7 text-lg sm:text-3xl font-bold text-white leading-snug">
                     {t(current.title)}
                   </h3>
 
-                  <p className="mt-4 text-base text-[#EAF4FF]/90 leading-relaxed">
+                  <p className="mt-2 sm:mt-4 text-xs sm:text-base text-[#EAF4FF]/90 leading-relaxed">
                     {t(current.summary)}
                   </p>
 
-                  <p className="mt-4 text-sm sm:text-base text-white/80 leading-relaxed border-t border-white/15 pt-4">
+                  <p className="mt-3 sm:mt-4 text-xs sm:text-base text-white/80 leading-relaxed border-t border-white/15 pt-3 sm:pt-4">
                     {t(current.detail)}
                   </p>
                 </div>
 
                 {/* Progress dots (functional step navigation) */}
-                <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-5">
+                <div className="mt-5 sm:mt-8 flex items-center justify-between border-t border-white/15 pt-3.5 sm:pt-5">
                   <div className="flex items-center gap-2">
                     {PATHWAY_STEPS.map((s, idx) => (
                       <button
@@ -184,10 +184,10 @@ export function CarePathway() {
                           lang === 'bn' ? s.stepBn : s.step
                         }`}
                         onClick={() => setActiveIndex(idx)}
-                        className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                        className={`h-2 sm:h-2.5 rounded-full transition-all cursor-pointer ${
                           idx === activeIndex
-                            ? 'w-8 bg-white'
-                            : 'w-2.5 bg-white/30 hover:bg-white/60'
+                            ? 'w-7 sm:w-8 bg-white'
+                            : 'w-2 sm:w-2.5 bg-white/30 hover:bg-white/60'
                         }`}
                       />
                     ))}

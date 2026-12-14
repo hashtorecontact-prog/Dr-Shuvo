@@ -99,19 +99,6 @@ export const testimonialVideos: EmbeddedVideoItem[] = [
     },
   },
   {
-    id: 'testimonial-16',
-    category: 'testimonial',
-    embedUrl:
-      'https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2579562282500309%2F&show_text=false&width=267&t=0',
-    facebookUrl: 'https://www.facebook.com/reel/2579562282500309/',
-    width: 267,
-    height: 476,
-    title: {
-      bn: 'অর্থোপেডিক চিকিৎসায় রোগীর অভিজ্ঞতা',
-      en: 'Orthopedic Care Patient Testimonial',
-    },
-  },
-  {
     id: 'testimonial-15',
     category: 'testimonial',
     embedUrl:

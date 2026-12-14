@@ -33,15 +33,15 @@ export function FloatingCallButton() {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {siteConfig.chamber.phones.map((phone) => (
                 <a
                   key={phone.tel}
                   href={phone.tel}
-                  className="flex min-h-[44px] items-center justify-between rounded-xl bg-[#EAF4FF] px-3.5 py-2.5 text-sm font-semibold text-[#0B2D5C] transition-colors hover:bg-[#1769D2] hover:text-white tabular-nums"
+                  className="flex min-h-[38px] items-center justify-between rounded-xl bg-[#EAF4FF] px-3 py-2 text-xs font-semibold text-[#0B2D5C] transition-colors hover:bg-[#1769D2] hover:text-white tabular-nums"
                 >
                   <span>{lang === 'bn' ? phone.displayBn : phone.display}</span>
-                  <Phone className="h-4 w-4 shrink-0" />
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
                 </a>
               ))}
             </div>
@@ -54,9 +54,9 @@ export function FloatingCallButton() {
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
         aria-label={t(translations.nav.callNow)}
-        className="flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#1769D2] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#0B2D5C]/25 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2D5C]"
+        className="flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#1769D2] px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-[#0B2D5C]/25 transition-transform active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B2D5C]"
       >
-        <Phone className="h-4 w-4 shrink-0" />
+        <Phone className="h-3.5 w-3.5 shrink-0" />
         <span className="whitespace-nowrap">{t(translations.nav.callNow)}</span>
       </button>
     </div>
