@@ -160,7 +160,7 @@ export function SeoHead({
     name: siteConfig.chamber.name.en,
     alternateName: siteConfig.chamber.name.bn,
     url: baseUrl,
-    logo: `${baseUrl}/icon-512.png`,
+    logo: `${baseUrl}/brand-logo.png`,
     image: `${baseUrl}/og-image.jpg`,
     medicalSpecialty: ['Orthopedic', 'SportsMedicine', 'PainManagement'],
     telephone: siteConfig.chamber.phones.map((p) => p.display),

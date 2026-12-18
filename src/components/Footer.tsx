@@ -23,6 +23,19 @@ export function Footer() {
         <div className="grid gap-7 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Column 1: Specialist & Chamber Overview */}
           <div className="lg:col-span-5">
+            <Link
+              to="/"
+              aria-label={t(siteConfig.chamber.name)}
+              className="mb-3.5 inline-flex items-center rounded-xl bg-white px-3 py-2 shadow-xs transition-opacity hover:opacity-95"
+            >
+              <img
+                src="/brand-logo.png"
+                alt={t(siteConfig.chamber.name)}
+                width={878}
+                height={218}
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </Link>
             <p className="text-base sm:text-lg font-bold text-white">
               {t(siteConfig.doctor.name)}
             </p>

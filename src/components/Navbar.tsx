@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Bone, CalendarCheck, Menu, Phone, X } from 'lucide-react';
+import { CalendarCheck, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -42,20 +42,19 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-14 sm:h-16 max-w-[1200px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line Doctor Brand Wordmark */}
+        {/* Zone 1: Clinic Official Brand Logo */}
         <Link
           to="/"
-          className="flex min-w-0 items-center gap-2 sm:gap-2.5 text-[#0B2D5C] sm:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769D2] rounded-md"
+          aria-label={t(siteConfig.chamber.name)}
+          className="flex min-w-0 items-center sm:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769D2] rounded-md"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg bg-[#0B2D5C] text-white shrink-0"
-          >
-            <Bone className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={2.1} aria-hidden="true" />
-          </span>
-          <span className="truncate text-[13px] sm:text-base font-bold tracking-tight">
-            {t(siteConfig.doctor.shortBrand)}
-          </span>
+          <img
+            src="/brand-logo.png"
+            alt={t(siteConfig.chamber.name)}
+            width={878}
+            height={218}
+            className="h-7 sm:h-8 lg:h-9 w-auto max-w-[130px] sm:max-w-[165px] object-contain"
+          />
         </Link>
 
         {/* Zone 2: Clean Typography Navigation Links */}
