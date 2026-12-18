@@ -77,7 +77,7 @@ export const siteConfig: SiteConfig = {
   doctorPortraitUrl:
     import.meta.env.VITE_DOCTOR_PORTRAIT_URL || mediaAssets.doctorHeroPortrait,
   doctorProfileImageUrl: mediaAssets.doctorProfileBadge,
-  contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
+  contactEndpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '/api/appointments',
   doctor: {
     name: {
       bn: 'ডা. মোহাম্মদ আশিকুর রহমান শুভ',

@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'hashtore.contact@gmail.com' ||
+          request.auth.token.email == 'ashiqur.shuvo.rahman@gmail.com'
+        );
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 4 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAppointment(data, appointmentId) {
+      return data.keys().hasAll([
+          'id',
+          'patientName',
+          'phone',
+          'preferredDate',
+          'message',
+          'language',
+          'status',
+          'emailStatus',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'patientName',
+          'phone',
+          'preferredDate',
+          'message',
+          'language',
+          'status',
+          'emailStatus',
+          'createdAt'
+        ]) &&
+        data.id is string &&
+        data.id == appointmentId &&
+        isValidId(data.id) &&
+        data.patientName is string &&
+        data.patientName.size() >= 2 &&
+        data.patientName.size() <= 120 &&
+        data.phone is string &&
+        data.phone.size() >= 10 &&
+        data.phone.size() <= 20 &&
+        data.phone.matches('^\\+?[0-9\\s()\\-]{10,20}$') &&
+        data.preferredDate is string &&
+        data.preferredDate.size() == 10 &&
+        data.preferredDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.message is string &&
+        data.message.size() >= 5 &&
+        data.message.size() <= 2000 &&
+        data.language is string &&
+        data.language in ['bn', 'en'] &&
+        data.status is string &&
+        data.status in ['pending', 'confirmed', 'completed', 'cancelled'] &&
+        data.emailStatus is string &&
+        data.emailStatus in ['queued', 'sent', 'failed'] &&
+        data.createdAt is timestamp;
+    }
+
+    match /appointments/{appointmentId} {
+      allow get: if isValidId(appointmentId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(appointmentId) &&
+        isValidAppointment(incoming(), appointmentId) &&
+        incoming().status == 'pending' &&
+        incoming().emailStatus == 'queued' &&
+        incoming().createdAt == request.time;
+
+      allow update: if isAdmin() &&
+        isValidId(appointmentId) &&
+        isValidAppointment(incoming(), appointmentId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        existing().status != 'completed' &&
+        existing().status != 'cancelled' &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'emailStatus']);
+
+      allow delete: if isValidId(appointmentId) && isAdmin();
+    }
+  }
+}

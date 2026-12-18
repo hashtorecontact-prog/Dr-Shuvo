@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -17,9 +18,10 @@ export default function App() {
   const basePath = import.meta.env.BASE_URL || '/';
 
   return (
-    <HelmetProvider>
-      <LanguageProvider>
-        <MotionConfig reducedMotion="user">
+    <ErrorBoundary>
+      <HelmetProvider>
+        <LanguageProvider>
+          <MotionConfig reducedMotion="user">
           <BrowserRouter basename={basePath === './' ? '/' : basePath}>
             <Routes>
               <Route element={<Layout />}>
@@ -38,5 +40,6 @@ export default function App() {
         </MotionConfig>
       </LanguageProvider>
     </HelmetProvider>
+  </ErrorBoundary>
   );
 }

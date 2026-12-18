@@ -14,6 +14,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { pageSeo } from '../data/seoMetadata';
 import { SeoHead, type BreadcrumbItem } from '../components/SeoHead';
 import { Breadcrumb } from '../components/Breadcrumb';
+import { saveAppointmentInquiry } from '../lib/firebase';
 
 interface FormValues {
   name: string;
@@ -48,24 +49,30 @@ export function ContactPage() {
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
-    if (values.name.trim().length < 2) {
+    const trimmedName = values.name.trim();
+    if (trimmedName.length < 2 || trimmedName.length > 120) {
       nextErrors.name = t(translations.contact.form.validation.nameRequired);
     }
 
-    const cleanedPhone = values.phone.replace(/[\s()-]/g, '');
+    const trimmedPhone = values.phone.trim();
+    const cleanedPhone = trimmedPhone.replace(/[\s()-]/g, '');
     const bdPhoneRegex = /^(?:\+?88)?01[3-9]\d{8}$/;
     const intlPhoneRegex = /^\+?\d{10,15}$/;
-    if (!bdPhoneRegex.test(cleanedPhone) && !intlPhoneRegex.test(cleanedPhone)) {
+    if (
+      trimmedPhone.length > 20 ||
+      (!bdPhoneRegex.test(cleanedPhone) && !intlPhoneRegex.test(cleanedPhone))
+    ) {
       nextErrors.phone = t(translations.contact.form.validation.phoneInvalid);
     }
 
-    if (!values.preferredDate) {
+    if (!values.preferredDate || !/^\d{4}-\d{2}-\d{2}$/.test(values.preferredDate)) {
       nextErrors.preferredDate = t(translations.contact.form.validation.dateRequired);
     } else if (values.preferredDate < todayStr) {
       nextErrors.preferredDate = t(translations.contact.form.validation.datePast);
     }
 
-    if (values.message.trim().length < 5) {
+    const trimmedMessage = values.message.trim();
+    if (trimmedMessage.length < 5 || trimmedMessage.length > 2000) {
       nextErrors.message = t(translations.contact.form.validation.messageRequired);
     }
 
@@ -83,14 +90,17 @@ export function ContactPage() {
     }
 
     setStatus('submitting');
-    const endpoint = siteConfig.contactEndpoint.trim();
-
-    if (!endpoint) {
-      setStatus('success');
-      return;
-    }
+    const endpoint = siteConfig.contactEndpoint.trim() || '/api/appointments';
 
     try {
+      const appointmentId = await saveAppointmentInquiry({
+        patientName: values.name.trim(),
+        phone: values.phone.trim(),
+        preferredDate: values.preferredDate,
+        message: values.message.trim(),
+        language: lang,
+      });
+
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -98,11 +108,13 @@ export function ContactPage() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          appointmentId,
           name: values.name.trim(),
           phone: values.phone.trim(),
           preferredDate: values.preferredDate,
           message: values.message.trim(),
           language: lang,
+          website: values.honeypot,
         }),
       });
 

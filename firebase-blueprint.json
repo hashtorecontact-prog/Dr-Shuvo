@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment inquiry submitted via the Ashik Orthopedic, Sports Injury & Pain Clinic website.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique appointment inquiry reference ID."
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the patient."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "pattern": "^\\+?[0-9\\s()\\-]{10,20}$",
+          "description": "Contact phone number of the patient."
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Preferred consultation date in YYYY-MM-DD format."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Patient symptom description or appointment note."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["bn", "en"],
+          "description": "Website language selected when submitting the inquiry."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "description": "Appointment follow-up status."
+        },
+        "emailStatus": {
+          "type": "string",
+          "enum": ["queued", "sent", "failed"],
+          "description": "Email notification status for clinic recipients."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned timestamp when the inquiry was created."
+        }
+      },
+      "required": [
+        "id",
+        "patientName",
+        "phone",
+        "preferredDate",
+        "message",
+        "language",
+        "status",
+        "emailStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": {
+        "$ref": "#/entities/Appointment"
+      },
+      "description": "Patient appointment inquiry records containing PII, strictly write-once by patients and readable/manageable only by verified clinic administrators."
+    }
+  }
+}
