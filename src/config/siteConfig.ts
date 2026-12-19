@@ -73,7 +73,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://drashikortho.com',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://drshuvobd.com',
   doctorPortraitUrl:
     import.meta.env.VITE_DOCTOR_PORTRAIT_URL || mediaAssets.doctorHeroPortrait,
   doctorProfileImageUrl: mediaAssets.doctorProfileBadge,

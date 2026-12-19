@@ -95,6 +95,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
+    app.get('/sitemap.xml', (_req: Request, res: Response) => {
+      res.type('application/xml; charset=utf-8');
+      res.sendFile(path.resolve(distDir, 'sitemap.xml'));
+    });
+    app.get('/robots.txt', (_req: Request, res: Response) => {
+      res.type('text/plain; charset=utf-8');
+      res.sendFile(path.resolve(distDir, 'robots.txt'));
+    });
     app.use(express.static(distDir));
     app.get('*', (req: Request, res: Response) => {
       const cleanReq = req.path.replace(/^\/+|\/+$/g, '');

@@ -141,7 +141,7 @@ function buildRouteJsonLd(
     name: 'Ashik Orthopedic, Sports Injury & Pain Clinic',
     alternateName: 'আশিক অর্থোপেডিক, স্পোর্টস ইনজুরি ও পেইন ক্লিনিক',
     url: siteUrl,
-    logo: `${siteUrl}/icon-512.png`,
+    logo: `${siteUrl}/brand-logo.png`,
     image: `${siteUrl}/og-image.jpg`,
     medicalSpecialty: ['Orthopedic', 'SportsMedicine', 'PainManagement'],
     telephone: phones,
@@ -300,6 +300,10 @@ function renderStaticRouteHtml(
       `<meta property="og:url" content="${escapeHtml(enUrl)}" data-seo-static="true" />`
     )
     .replace(
+      /<meta\s+name="twitter:url"[\s\S]*?data-seo-static="true"\s*\/>/,
+      `<meta name="twitter:url" content="${escapeHtml(enUrl)}" data-seo-static="true" />`
+    )
+    .replace(
       /<meta\s+name="twitter:title"[\s\S]*?data-seo-static="true"\s*\/>/,
       `<meta name="twitter:title" content="${escapeHtml(meta.title)}" data-seo-static="true" />`
     )
@@ -345,7 +349,7 @@ function renderStaticRouteHtml(
 export default defineConfig(() => {
   const basePath = process.env.VITE_BASE_PATH || '/';
   const siteUrl = (
-    process.env.VITE_SITE_URL || 'https://drashikortho.com'
+    process.env.VITE_SITE_URL || 'https://drshuvobd.com'
   ).replace(/\/$/, '');
 
   return {

@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /contact.php
 
-Sitemap: https://drashikortho.com/sitemap.xml
+Sitemap: https://drshuvobd.com/sitemap.xml

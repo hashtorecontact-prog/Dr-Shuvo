@@ -61,7 +61,10 @@ export function SeoHead({
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   const enUrl = `${baseUrl}${cleanPath}`;
   const bnUrl = `${baseUrl}${cleanPath}?lang=bn`;
-  const canonicalUrl = lang === 'bn' ? bnUrl : enUrl;
+  const isBnUrl =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('lang') === 'bn';
+  const canonicalUrl = isBnUrl ? bnUrl : enUrl;
   const normalizedImagePath = imagePath.startsWith('data:')
     ? '/og-image.jpg'
     : imagePath;
@@ -300,6 +303,7 @@ export function SeoHead({
       <meta property="og:image:alt" content={imageAlt} />
 
       <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={canonicalUrl} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={resolvedImage} />

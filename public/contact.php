@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 $recipientEmail = 'ashiqur.shuvo.rahman@gmail.com, hashtore.contact@gmail.com';
-$fromEmail = 'noreply@drashikortho.com';
+$fromEmail = 'noreply@drshuvobd.com';
 
 $rawInput = file_get_contents('php://input');
 $data = json_decode($rawInput, true);
