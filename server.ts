@@ -86,6 +86,19 @@ async function startServer() {
     }
   });
 
+  const staticDir = isProd
+    ? path.resolve(__dirname, 'dist')
+    : path.resolve(__dirname, 'public');
+
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/xml; charset=UTF-8');
+    res.sendFile(path.resolve(staticDir, 'sitemap.xml'));
+  });
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'text/plain; charset=UTF-8');
+    res.sendFile(path.resolve(staticDir, 'robots.txt'));
+  });
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -94,15 +107,7 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.get('/sitemap.xml', (_req: Request, res: Response) => {
-      res.type('application/xml; charset=utf-8');
-      res.sendFile(path.resolve(distDir, 'sitemap.xml'));
-    });
-    app.get('/robots.txt', (_req: Request, res: Response) => {
-      res.type('text/plain; charset=utf-8');
-      res.sendFile(path.resolve(distDir, 'robots.txt'));
-    });
+    const distDir = staticDir;
     app.use(express.static(distDir));
     app.get('*', (req: Request, res: Response) => {
       const cleanReq = req.path.replace(/^\/+|\/+$/g, '');
