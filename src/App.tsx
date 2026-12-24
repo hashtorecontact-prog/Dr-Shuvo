@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
@@ -40,6 +41,7 @@ export default function App() {
         </MotionConfig>
       </LanguageProvider>
     </HelmetProvider>
+    <Analytics />
   </ErrorBoundary>
   );
 }
